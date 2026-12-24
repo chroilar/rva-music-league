@@ -170,7 +170,7 @@ transform:translate(calc(var(--x)*var(--xk)*var(--u)),calc((var(--y) + var(--t))
 .pl .star{position:static;width:40px;height:38px;vertical-align:middle;margin:0 -4px 0 -9px}#st .pl .num{display:inline-block;min-width:23px;text-align:center}
 #st .lead{display:none}#st :is(td,th).name{position:sticky;left:0;background:var(--bg)}#st thead th.name{z-index:3}@container (min-width:1001px) and (max-width:1500px){#st .lg1~table .pts{min-width:52px;width:auto}#st .lg1~table .pts i{display:none}#st .lg1~table .pts div{display:block;text-align:right}#st .lg1~table th.pts{text-align:right}#st .lg1~table{font-size:15px}#st .lg1~table .pl{width:88px}#st .lg1~table :is(th,td){padding-inline:5px}}#st .set .note{margin-top:10px;max-width:none}
 #st .dock{grid-column:1/-1;grid-row:2}#st .tape{background:#4b3a4a;border-color:#f5403f}#st .tag{background:#f5403f;text-shadow:0 3px 0 #9c1f25}#st .hint{background:#45262c;color:#ff8d8a}#st .hint kbd{background:#ff7472;color:#45161b}#st .hint .k{display:flex;align-items:center;gap:8px}
-@media(prefers-reduced-motion:no-preference){#st .spin14 li{transition:transform .18s ease-out,width .18s,margin-top .18s}}
+@media(prefers-reduced-motion:no-preference){#st .spin14 li{transition:transform .18s ease-out,width .18s,margin-top .18s,visibility .18s}}
 @container (max-width:1000px){#st{--u:.6px;height:auto;min-height:var(--H);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
 .spin14{grid-row:1;height:210px;--mid:176;overflow:clip}#st .spin14 li{width:calc(100cqw - 64px);max-width:480px;transform:translate(calc((var(--o)*14 + 40)*var(--u)),calc((var(--o)*96 + var(--g,0)*14)*var(--u)))}#st .spin14 li.on{width:calc(100cqw - 24px);max-width:520px;transform:translateX(8px)}#st .opt .face{min-height:46px}#st .opt.on .face{min-height:56px}
 #st .set{grid-column:1;grid-row:2;margin:8px 10px 18px;align-self:start}#st .set h2{padding-left:30px;background:#08899a}.look{position:static;order:0;clip-path:none;padding:0 0 0 12px;justify-content:space-between}.look input{flex:1;min-height:44px}#st .lead{display:block;padding:12px 0 4px;font-size:15px;line-height:1.4}#st .lead b{display:block;font-size:17px}
@@ -592,14 +592,18 @@ function standings(start){
   <div class="spin14" id="lw" tabindex="0" role="listbox" aria-label="Rankings">${`<ul role="presentation">${opts.map((o,i)=>{const L=D.leagues.find(l=>l.n===o),Y=years().find(y=>y.key===o),t=L?label(L):Y?Y.label:'All Time';return `<li role="option" id="lo${i}" data-i="${i}" aria-label="${esc(L?L.name:t)}"><span class="opt${t.length>16?' long':''}"><span class="rim"><span class="face">${L?`<i class="no">${L.n}</i>`:gl(Y?'cal':'crown','ic')}<b>${esc(t)}</b></span></span></span></li>`}).join('')}</ul>`}</div>
   <section class="set" aria-labelledby="sttl"><label class="look" for="find">Find<input id="find" type="search" autocomplete="off" aria-label="Find a player" value="${esc(find)}"></label><h2 id="sttl"></h2><div class="sbox" id="sbox2" tabindex="0" role="region" aria-labelledby="sttl"></div></section>
   <div class="dock"><div class="tape"><div class="run" aria-hidden="true"><span id="stsay"></span></div><h1 class="tag">Standings</h1></div><div class="hint"><span class="k">${plKey('ArrowUp','↑','Previous ranking')}${plKey('ArrowDown','↓','Next ranking')}Select&nbsp;</span><a href="#menu"><kbd>Esc</kbd>Back</a></div></div>`;
-  let draw;
+  const w=$('#lw'),items=[...w.querySelectorAll('li')],at=[];let draw;
   const pick=k=>{
-    k=(k%n+n)%n;if(k===cur)return;if(cur>=0)sfx('tick');cur=k;
-    [...box.querySelectorAll('.spin14 li')].forEach((el,j)=>{let o=((j-k)%n+n)%n;if(o>n-4)o-=n;el.style.setProperty('--o',o);el.style.setProperty('--g',Math.sign(o));el.style.visibility=o>7?'hidden':'';el.classList.toggle('on',!o);el.firstElementChild.classList.toggle('on',!o);el.setAttribute('aria-selected',!o)});
+    k=(k%n+n)%n;if(k===cur)return;let by=cur<0?0:((k-cur)%n+n)%n;if(by>n/2)by-=n;if(cur>=0)sfx('tick');cur=k;
+    // Slots -4 to 7 can be in view. A button that goes round from one end to the other is first moved, without animation,
+    // to just outside the end it comes in from, so it never flies across the screen.
+    const put=(el,o)=>{el.style.setProperty('--o',o);el.style.setProperty('--g',Math.sign(o))},to=items.map((el,j)=>{const from=at[j]-by;let o=((j-k)%n+n)%n;if(o>n-5)o-=n;if(o>7&&Math.abs(o-n-from)<Math.abs(o-from))o-=n;return o});
+    const round=items.filter((el,j)=>at[j]!==to[j]+by);round.forEach(el=>{el.style.transition='none';put(el,to[items.indexOf(el)]+by)});if(round.length){w.offsetWidth;round.forEach(el=>el.style.transition='')}
+    items.forEach((el,j)=>{const o=at[j]=to[j];put(el,o);el.style.visibility=o>7?'hidden':'';el.classList.toggle('on',!o);el.firstElementChild.classList.toggle('on',!o);el.setAttribute('aria-selected',!o)});
     $('#lw').setAttribute('aria-activedescendant','lo'+k);draw=ranking(opts[k]);
-    const to='#'+(opts[k]?(opts[k]>0?'league-':'')+opts[k]:'standings');clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='standings'&&location.hash!==to)location.replace(to)},250)};
+    const hash='#'+(opts[k]?(opts[k]>0?'league-':'')+opts[k]:'standings');clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='standings'&&location.hash!==hash)location.replace(hash)},250)};
   $('#find').oninput=e=>{find=e.target.value;draw()};
-  const w=$('#lw');let drag=null,moved=false;
+  let drag=null,moved=false;
   w.onclick=e=>{const li=e.target.closest('li');if(li&&!moved)pick(+li.dataset.i)};
   w.onwheel=notch(d=>pick(cur+d));
   w.onpointerdown=e=>{moved=false;drag={y:e.clientY,k:cur}};
@@ -719,7 +723,7 @@ function route(first){
   const from=document.body.dataset.v;
   // Moving along the wheel keeps the screen and only changes who is shown.
   if(document.body.dataset.v==='player'&&/^#player-/.test(location.hash)){const q=shown().find(r=>'#player-'+player(r.p).id===location.hash);if(q){profile.go(q.p);return}}
-  if(document.body.dataset.v==='standings'){const o=location.hash==='#standings'?0:+(location.hash.match(/^#league-(\d+)$/)||[])[1];if(o===0||D.leagues.some(l=>l.n===o)){standings.go(o);return}}
+  if(document.body.dataset.v==='standings'){const h=location.hash,o=h==='#standings'?0:/^#year-/.test(h)?h.slice(1):+(h.match(/^#league-(\d+)$/)||[])[1];if(o===0||years().some(y=>y.key===o)||D.leagues.some(l=>l.n===o)){standings.go(o);return}}
   const [,k,v]=location.hash.match(/^#(league|year|player|rounds|round)-(.+)$/)||[0,location.hash.slice(1),''];paint=null;const go=v=>{document.body.dataset.v=v;$('#hero').hidden=true;$('#st').hidden=v!=='standings';$('#pl').hidden=v!=='player';$('#pp').hidden=v!=='playlists';$('#rg').hidden=v!=='round';$('#mm').hidden=v!=='menu'};
   const p=k==='player'?D.players.findIndex(p=>p.id===v&&shown().some(r=>player(r.p)===p)):-1,r=k==='round'?D.rounds.findIndex(r=>r.n===+v):-1;
   if(k==='players'||p>=0){go('player');if(k==='players')part=0;profile(p>=0?p:firstPlayer())}
