@@ -308,6 +308,41 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 @container (min-width:601px) and (max-width:1100px){.lname{-webkit-line-clamp:3;font-size:15px}}
 @container (min-width:1001px){#st .lg1~table :is(th,td):nth-last-child(2){padding-left:16px}}
 @container (max-width:600px){.lname small{display:none}#pp .trk .tx small{display:block;margin:1px 0 0}}
+/* Song search: the list of results is the same in the Rounds box (#sq) and on its own screen (#se). */
+.sres{list-style:none;margin:0;padding:0}
+.sres li{display:block;padding:0;border:0}.sres a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sres a:hover{text-decoration:none!important}.sres a:hover,.sres a:focus-visible{background:light-dark(#e4ecff,#22335f)}.sres a:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
+.sres .cv{width:56px;height:56px;border-radius:6px;overflow:hidden}.sres .cv>*{display:block;width:100%;height:100%}
+.sres b{display:block;font-weight:800;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.sres small{display:block;font-size:14px;line-height:1.35;color:var(--soft);overflow-wrap:anywhere}
+.sres .r{text-align:right;white-space:nowrap}.sres .r small{font-weight:700}
+.ssay{margin:0;font-weight:700;line-height:1.4}.ssay b{overflow-wrap:anywhere}
+#mm ul{gap:clamp(10px,1.7cqh,20px);padding-bottom:14px}#mm li{margin-left:calc(var(--i)*clamp(6px,1.9cqw,36px));margin-right:calc((4 - var(--i))*clamp(6px,2.2cqw,40px) - 40px)}.opt .rim{padding:10px 12px}#mm .opt .face{min-height:clamp(46px,9cqh,94px)}#mm .opt.on .face{min-height:calc(clamp(46px,9cqh,94px) + 10px)}#mm .opt b{font-size:clamp(25px,min(3.7cqw,6.6cqh),50px)}#mm .opt .ic{width:clamp(38px,min(5cqw,8cqh),74px)}
+#se{--ac:#7b3fe4;--u:max(.56px,min(100cqw/1920,var(--H)/1080));position:relative;height:var(--H);min-height:480px;overflow:clip;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#se .gems{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#se .pane{z-index:1;justify-self:center;width:min(980px,calc(100% - 60px));margin:clamp(14px,3.4cqh,36px) 0 18px;min-height:0;display:flex;flex-direction:column;background:light-dark(#fffffff2,#121a33f2);border-radius:14px;overflow:hidden;box-shadow:0 0 0 5px #fff,0 12px 0 3px #0003}
+#se .bar{position:relative;flex:none;padding:14px;background:var(--ac)}#se .fld{display:flex;align-items:center;gap:12px;height:56px;padding:0 60px 0 18px;border-radius:9px;background:light-dark(#fff,#1d1536)}#se .fld:focus-within{box-shadow:0 0 0 3px #ffe93b}
+#se .fld .ic{flex:none;width:28px;fill:light-dark(#7b3fe4,#b594ff)}#se .fld input{flex:1;min-width:0;height:100%;border:0;background:none;padding:0;font-size:20px;font-weight:700}#se .fld input:focus-visible{outline:0}#se .fld input::placeholder{color:var(--soft);opacity:1;font-weight:500}
+#sex{all:unset;box-sizing:border-box;position:absolute;right:20px;top:20px;width:44px;height:44px;display:grid;place-items:center;border-radius:8px;cursor:pointer;color:var(--soft);font:800 18px/1 Rubik,sans-serif}#sex[hidden]{display:none}#sex:hover{color:light-dark(#7b3fe4,#d9c8ff)}#sex:focus-visible{outline:3px solid var(--ac)}
+#se .ssay{padding:14px 18px 12px}#se .sres{position:relative;flex:1;overflow:auto;overscroll-behavior:contain;padding:0 6px 6px}
+#se .tape{border-color:var(--ac);background:#2f2358c9;justify-content:flex-end}#se .tag{background:var(--ac);text-shadow:0 3px 0 #41198f}#se .hint{background:#241a45;color:#cbb3ff}#se .hint kbd{background:#b594ff;color:#2a1a4d}#se .hint .k{display:flex;align-items:center;gap:8px}
+@container (max-width:760px){#mm ul{gap:10px;padding-bottom:12px}#mm li{margin-left:calc(var(--i)*6px);margin-right:calc((4 - var(--i))*6px + 8px)}.opt .rim{padding:6px 8px}#mm .opt .face{min-height:58px}#mm .opt.on .face{min-height:62px}#mm .opt .ic{width:40px}#mm .show svg{width:min(88%,360px,37cqh)}
+#se .hint{display:flex;justify-content:flex-start;border-top:5px solid var(--ac)}#se .hint .k,#se .gems{display:none}#se .tape{height:0;border:0}#se .dock{position:relative}#se .tag{position:absolute;right:0;bottom:0;height:55px;z-index:1;font-size:26px;padding-left:70px;clip-path:polygon(46px 0,100% 0,100% 100%,0 100%)}
+#se .pane{width:calc(100% - 26px);margin:13px 0}#se .bar{padding:10px}#se .fld{height:50px;gap:10px;padding:0 50px 0 14px}#se .fld input{font-size:17px}#sex{right:13px;top:13px}}
+@container (max-width:560px){.sres a{gap:2px 10px;padding:8px 6px}.sres b{font-size:16px}.sres small{font-size:13px}}
+#sd{--ac:#7b3fe4;border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 20px));max-width:none;background:none;color:var(--ink);overflow:visible;font:16px/1.45 "M PLUS Rounded 1c",system-ui,sans-serif}#sd::backdrop{background:#0a1d2bb0}
+#sd .sheet{position:relative;border:5px solid #fff;border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 18px 50px #0007}#sd .in{overflow-wrap:anywhere;max-height:min(820px,calc(100dvh - 50px));overflow:auto;overscroll-behavior:contain;outline:0;padding-bottom:22px}
+#sd .shut{all:unset;position:absolute;z-index:1;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;color:#fff;background:#4a1fa6;font:800 20px/1 Rubik,sans-serif;cursor:pointer;border-radius:10px}#sd .shut:focus-visible{outline:3px solid #ffe93b}
+#sd header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:24px 64px 22px 24px;background:linear-gradient(120deg,#5a27c0,#8f4bf0);color:#fff}#sd header a{color:#fff}#sd header .cv{width:168px;height:168px;border:5px solid #fff;box-shadow:7px 8px 0 #0003}#sd header .cv>*{display:block;width:100%;height:100%}
+#sd h2{margin:0 0 4px;font:800 28px/1.15 Rubik,"M PLUS Rounded 1c",sans-serif;overflow-wrap:anywhere}#sd p{margin:0}#sd header .by{font-weight:700;font-size:18px;margin-bottom:8px}#sd header .go{margin-top:4px}
+#sd dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}#sd dl div{background:light-dark(#f4efff,#1d1a3a);padding:12px 8px;text-align:center}#sd dt{font-size:14px;font-weight:700;color:var(--soft)}#sd dd{margin:0;font:800 21px/1.25 Rubik,sans-serif}
+#sd h3{margin:22px 24px 6px;font:800 18px/1.2 Rubik,"M PLUS Rounded 1c",sans-serif;color:light-dark(#6a2fd6,#c3a5ff)}#sd :is(.rd,.nb,.in>.cm){margin-inline:24px}#sd .nb{margin-top:12px;color:var(--soft)}#sd .in>.cm{margin-top:8px;color:var(--soft)}
+#sd .cm>p{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}#sd .cm.full>p{display:block}
+#sd .lk{all:unset;cursor:pointer;font-weight:700;color:light-dark(#6a2fd6,#c3a5ff);text-decoration:underline;text-underline-offset:3px;padding:6px 0}#sd .lk:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#sd blockquote{margin:0 24px;padding:10px 16px;border-left:5px solid var(--ac);background:light-dark(#f4efff,#1d1a3a)}
+#sd ul{list-style:none;margin:0 24px;padding:0}#sd li{display:block;border:0;padding:0}#sd .al li{padding:5px 0}#sd .vt li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}#sd .vt li:last-child{border:0}
+#sd .pt{justify-self:stretch;text-align:center;border-radius:8px;padding:3px 0;font:800 18px/1.3 Rubik,sans-serif;background:#7b3fe4;color:#fff}#sd .pt.dn{background:#c22a2a}#sd .pt.no{background:light-dark(#e3e6ea,#2c3a44);color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){#sd[open]{animation:pop .2s ease-out}}
+@media(max-width:560px){#sd header{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:18px 54px 16px 16px}#sd header .cv{width:96px;height:96px;border-width:4px;box-shadow:4px 5px 0 #0003}#sd h2{font-size:21px}#sd header .by{font-size:16px;margin-bottom:4px}#sd header p{font-size:15px}#sd h3{margin-inline:16px}#sd :is(.rd,.nb,.in>.cm,ul,blockquote){margin-inline:16px}#sd dl{grid-template-columns:1fr 1fr}#sd dl div{padding:9px 4px}#sd dd{font-size:18px}#sd .vt li{grid-template-columns:42px minmax(0,1fr);gap:12px}}
 </style></head><body>
 <div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League<button type="button" id="snd" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.500h3.500L10 3.500v13L5.500 12.500H2z" fill="currentColor"/><path class="w" d="M12.500 7a4 4 0 0 1 0 6M14.800 4.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="x" d="M13 7.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg><span></span></button></div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
@@ -317,8 +352,10 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 <div id="pl" hidden></div>
 <div id="st" hidden></div>
 <div id="pp" hidden></div>
+<div id="se" hidden></div>
 <div id="hero" class="panel"><h1>Loading RVA Music League</h1></div>
 </div><div id="spv" hidden role="group" aria-label="Song previews"><button type="button" class="on1" id="pvon">♪ Turn on song previews</button><div class="box"><div id="pvbox">Loading Spotify…</div></div><button type="button" class="off1" id="pvoff" aria-label="Turn off song previews"><span aria-hidden="true">✕</span>Off</button></div></div></div>
+<dialog id="sd" aria-label="Song details"></dialog>
 <script>{
 const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),num=n=>(n+0).toLocaleString('en-US').replace('-','−');
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -496,6 +533,7 @@ function round(i,all,keep){
   if(focusBack){const b=$('#'+focusBack);(b&&!b.disabled?b:wheel).focus({preventScroll:true});focusBack=''}}
 
 const icons={
+  search:['','M10 2a8 8 0 1 0 4.900 14.300l5.400 5.400 2-2-5.400-5.400A8 8 0 0 0 10 2zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10z'],
  standings:['#12a99c','M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z'],
  players:['#e2344d','M12 3a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zM3 21a9 8 0 0 1 18 0z'],
  rounds:['#1c74bd','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6.500a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7z'],
@@ -680,6 +718,74 @@ function playlists(){
     else if(/^[qe]$/i.test(k)||k==='ArrowLeft'||k==='ArrowRight')tab(plTab+(/^(q|ArrowLeft)$/i.test(k)?-1:1));
     else if(k==='Enter'&&(e.target===document.body||e.target===L))$('#plopen')?.click()};
   tab(plTab)}
+// Song search. Capitals, accents and punctuation don't matter, and the words can be split between title and artist.
+let asked='',jump=null;
+const fold=s=>s.replace(/&/g,' and ').replace(/\$/g,'s').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[øæßđł]/g,c=>({ø:'o',æ:'ae',ß:'ss',đ:'d',ł:'l'})[c]).replace(/['’‘`.]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+function findSongs(text){
+  findSongs.all??=D.songs.filter(s=>!s.blank).map(s=>{const t=fold(s.title),a=fold(s.artists);return{s,t,a,all:t+' '+a,raw:(s.title+' '+s.artists).toLowerCase(),tight:t.replace(/ /g,''),tightA:a.replace(/ /g,'')}});
+  const q=fold(text),raw=text.trim().toLowerCase();if(!raw)return [];
+  if(!q)return findSongs.all.filter(x=>x.raw.includes(raw)).map(x=>x.s); // only punctuation, such as "?"
+  const words=q.split(' '),tight=q.replace(/ /g,''),out=[];
+  for(const x of findSongs.all){const at=(' '+x.t).indexOf(' '+q);
+    const rank=x.t===q?0:(x.t+' ').startsWith(q+' ')?1:at===0?1.5:at>0?2:x.tight.includes(tight)?3:(' '+x.a).includes(' '+q)?4:x.tightA.includes(tight)?5:words.every(w=>(' '+x.all).includes(' '+w))?6:words.every(w=>x.all.includes(w))?7:-1;
+    if(rank>=0)out.push([rank,x])}
+  const good=out.some(o=>o[0]<7); // bits inside words only count when nothing fits better
+  return out.filter(o=>!good||o[0]<7).sort((a,b)=>a[0]-b[0]||abc.compare(a[1].t,b[1].t)||abc.compare(a[1].a,b[1].a)||a[1].s.r-b[1].s.r).map(x=>x[1].s)}
+// Opens a song's round with that song selected.
+const toRound=s=>{jump=s;const h='#round-'+D.rounds[s.r].n;if(location.hash===h)route();else location.hash=h};
+// Wires an input to a results list and a line that says what was found. choose gets the song that is picked.
+function searchBox(input,say,list,choose){
+  // Rows are added a page at a time as the list is scrolled, since every cover shown has to load its picture sheet.
+  const page=60;let hits=[],drawn=0;
+  const row=(s,i)=>`<li><a href="#round-${D.rounds[s.r].n}" data-i="${i}"><span class="cv">${coverOf(s,'#2559d9','#bcd0ff')}</span><span><b>${esc(s.title)}</b><small>${esc(s.artists)}</small><small>${esc(player(s.p).name)} in ${esc(D.rounds[s.r].name)}</small></span><span class="r"><b>${s.place===1?'Won':nth(s.place)}</b><small>${num(s.points)} pt</small></span></a></li>`;
+  const more=()=>{if(drawn>=hits.length)return;list.insertAdjacentHTML('beforeend',hits.slice(drawn,drawn+page).map((s,k)=>row(s,drawn+k)).join(''));drawn=Math.min(drawn+page,hits.length)};
+  const draw=()=>{asked=input.value;const q=asked.trim(),last=D.rounds.at(-1).name.split(':')[0];hits=q?findSongs(asked):searchBox.all??=[...D.songs].sort((a,b)=>abc.compare(a.title,b.title)||abc.compare(a.artists,b.artists)||a.r-b.r);
+    say.innerHTML=!q?`All ${num(hits.length)} songs, A to Z`:!hits.length?`No match for <b>“${esc(q)}”</b>. It hasn’t been submitted as of ${esc(last)}, unless it’s spelled differently on Spotify.`:`${num(hits.length)}${hits.length===1?' match':' matches'}`;
+    list.innerHTML='';drawn=0;more();list.scrollTop=0;list.hidden=!hits.length};
+  list.onscroll=()=>{if(list.scrollTop+list.clientHeight>list.scrollHeight-900)more()};
+  input.value=asked;input.oninput=draw;draw();
+  list.onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();choose(hits[+a.dataset.i])};
+  // Goes back to a song that was opened: focus only, or scrolled to the middle of a list that was drawn afresh.
+  list.focusOn=(s,scroll)=>{const i=hits.indexOf(s);if(i<0)return;while(drawn<=i)more();const a=list.children[i].firstElementChild;a.focus({preventScroll:true});if(scroll)list.scrollTop=a.offsetTop-list.clientHeight/2+a.offsetHeight/2};
+  // Down goes from the box into the results, and up from the first result goes back to the box.
+  return e=>{const links=[...list.querySelectorAll('a')],i=links.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'&&links.length){e.preventDefault();if(i>=links.length-1)more();(list.children[i+1]?.firstElementChild||links.at(-1)).focus()}
+    else if(e.key==='ArrowUp'&&i>=0){e.preventDefault();(links[i-1]||input).focus()}
+    else if(e.key==='Enter'&&document.activeElement===input){e.preventDefault();if(hits.length===1)links[0].click()}}}
+// The Search screen, from the main menu (#search).
+function searchScreen(back){const box=$('#se');
+  box.innerHTML=`<svg class="gems" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${gem(1790,150,120,12,'b',.95)}${gem(120,800,120,-20,'')}</svg><section class="pane" aria-label="Song search"><div class="bar"><label class="fld">${icon('search')}<input id="sei" type="text" aria-label="Song or artist" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Search by song or artist"></label><button type="button" id="sex" aria-label="Clear the search" hidden>✕</button></div><p class="ssay" id="ses" aria-live="polite"></p><ol class="sres" id="sel"></ol></section>
+  <div class="dock"><div class="tape"><h1 class="tag">Search</h1></div><div class="hint"><span class="k">${plKey('ArrowUp','↑','Previous result')}${plKey('ArrowDown','↓','Next result')}Select&nbsp;</span><a href="#menu"><kbd>Esc</kbd>Back</a></div></div>`;
+  searchScreen.key=searchBox($('#sei'),$('#ses'),$('#sel'),s=>{details.inside=true;location.hash=details.link(s)});const inp=$('#sei'),x=$('#sex'),draw=inp.oninput;
+  inp.oninput=()=>{draw();x.hidden=!inp.value};x.hidden=!inp.value;x.onclick=()=>{inp.value='';inp.oninput();inp.focus()};
+  if(back&&details.now)$('#sel').focusOn(details.now,true);else if(!matchMedia('(pointer:coarse)').matches){inp.focus();inp.select()}}
+// Votes and comments show only when votes.json is on the site with the page.
+const withVotes=false;
+// One song's pop-up (#song-<round>-<player id>): its round and result, and its votes and comments, which are a
+// file of their own, votes.json, fetched the first time a song is opened.
+const songKey=s=>(s.t2??=fold(s.title.replace(/\s*[(\[].*|\s+-\s.*/,'')||s.title)+'|'+fold(s.artists.split(',')[0]));
+function details(s){
+  const box=$('#sd'),i=D.songs.indexOf(s),R=D.rounds[s.r],v=vsAvg(s),n=D.songs.filter(x=>x.r===s.r).length,tied=D.songs.some(x=>x!==s&&x.r===s.r&&x.place===s.place);
+  const more=D.songs.filter(x=>x!==s&&!x.blank&&(x.id===s.id||songKey(x)===songKey(s))),hue=['#7b3fe4','#d9c8ff'];
+  const text=c=>`<div class="cm"><p>${esc(c).replace(/https:\/\/[^\s<>"']+[^\s<>"'.,!?)]/g,u=>`<a href="${u}" target="_blank" rel="noopener nofollow">${u}</a>`)}</p></div>`;
+  box.innerHTML=`<div class="sheet"><button type="button" class="shut" aria-label="Close">✕</button><div class="in" tabindex="-1">
+  <header><div class="cv">${coverOf(s,...hue,true)}</div><div><h2>${esc(s.title)}</h2><p class="by">${esc(s.artists)}</p><p>Picked by ${pLink(s.p)}</p><p class="go"><a href="https://open.spotify.com/track/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Listen on Spotify</a></p></div></header>
+  <dl>${[['Place',`${tied?'Tied ':''}${nth(s.place)} of ${n}`],['Points',num(s.points)],v!==null&&['Vs. avg',times(s)],['Upvoters',s.up],s.down&&['Downvoters',s.down]].filter(Boolean).map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>
+  ${s.voted?'':`<p class="nb">${esc(player(s.p).name)} didn’t vote in this round, so ${s1(s.got-s.points,'upvote point')} did not count.</p>`}
+  <h3>Round</h3><p class="rd"><b>${esc(R.name)}</b><br>Last vote on ${day(R.date)}<br><button type="button" class="lk" id="sdgo">See it in the round</button></p>${R.about?`<div class="cm">${`<p>${esc(R.about)}</p>`}</div>`:''}
+  ${more.length?`<h3>Also submitted</h3><ul class="al">${more.map(x=>`<li><a href="${details.link(x)}">${esc(D.rounds[x.r].name)}</a> by ${esc(player(x.p).name)}, ${nth(x.place)} with ${num(x.points)} pt${x.title!==s.title?`<br><small>${esc(x.title)}</small>`:''}</li>`).join('')}</ul>`:''}
+  ${withVotes?'<div id="sdv" aria-live="polite"><p class="nb">Loading votes and comments…</p></div>':''}</div></div>`;
+  const close=()=>{if(details.inside){details.inside=false;const h=location.hash;history.back();setTimeout(()=>{if(box.open&&location.hash===h)location.replace('#search')},400)}else location.replace('#search')};
+  box.querySelector('.shut').onclick=close;box.onclick=e=>{if(e.target===box)close()};box.oncancel=e=>{e.preventDefault();close()};box.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();close()}};
+  $('#sdgo').onclick=()=>toRound(s);box.querySelectorAll('.al a').forEach((a,k)=>a.onclick=e=>{e.preventDefault();location.replace(details.link(more[k]))});
+  // Long texts show their first lines, with a button for the rest.
+  const fold2=el=>el.querySelectorAll('.cm').forEach(c=>{const p=c.firstElementChild;if(p.scrollHeight>p.clientHeight+4&&!c.children[1]){c.insertAdjacentHTML('beforeend','<button type="button" class="lk" aria-expanded="false">Show more</button>');const b=c.lastElementChild;b.onclick=()=>{const o=c.classList.toggle('full');b.textContent=o?'Show less':'Show more';b.setAttribute('aria-expanded',o)}}});
+  if(!box.open)box.showModal();const inn=box.querySelector('.in');inn.scrollTop=0;box.querySelector('.shut').focus({preventScroll:true});fold2(box);details.now=s;if(!withVotes)return;
+  details.file??=fetch('votes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{details.file=null;return null});
+  details.file.then(all=>{const el=$('#sdv');if(details.now!==s||!el||!box.open)return;if(!all){el.innerHTML='<p class="nb">The votes and comments did not load. Close this and try again.</p>';return}
+    const [own,votes]=all[i],given=votes.filter(x=>x[1]),only=votes.filter(x=>!x[1]),row=([p,k,c])=>`<li><span class="pt${k<0?' dn':k?'':' no'}">${k>0?'+':''}${k?num(k):'–'}</span><div><b>${pLink(p)}</b>${c?text(c):''}</div></li>`;
+    el.innerHTML=`${own?`<h3>${esc(player(s.p).name)}’s comment</h3><blockquote>${text(own)}</blockquote>`:''}<h3>Votes</h3>${given.length?`<ul class="vt">${given.map(row).join('')}</ul>`:'<p class="nb">Nobody voted for this one.</p>'}${only.length?`<h3>Comments without a vote</h3><ul class="vt">${only.map(row).join('')}</ul>`:''}`;fold2(el)})}
+details.link=s=>`#song-${D.rounds[s.r].n}-${player(s.p).id}`;
 let sel=0;
 // The menu's cardinal. The drawing only ever moves as one piece.
 const bird={
@@ -697,7 +803,8 @@ function menu(){
   const opts=[['standings','Standings',`Rankings for all time, each year or any of the ${D.leagues.length} leagues.`,`${names(lead.map(r=>r.p))} ${lead.length>1?'share first':'leads'} with ${s1(lead[0].points,'point')}.`],
    ['players','Players',`Results, best songs and every pick for all ${shown().length} players.`,''],
    ['rounds','Rounds','Every prompt, pick and score.',`Latest: ${last.name}, ${won.length>3?`a ${won.length}-way tie for the win`:'won by '+names(won.map(s=>s.p))}.`],
-   ['playlists','Playlists','Every playlist to play on Spotify, by round, league or player.','']];
+   ['playlists','Playlists','Every playlist to play on Spotify, by round, league or player.',''],
+   ['search','Search','Look up any song or artist to see if it’s been submitted before.','']];
   $('#mm').innerHTML=`<p class="now" id="now"></p><ul>${opts.map((o,i)=>`<li style="--i:${i}"><a class="opt" href="#${o[0]}" aria-describedby="d${i}"><span class="rim"><span class="face">${icon(o[0])}<span><b>${esc(o[1])}</b><small id="d${i}">${esc(o[3]||o[2])}</small></span></span></span></a></li>`).join('')}</ul><div class="show">${art()}</div><div class="dock"><div class="tape"><div class="run" aria-hidden="true"><span id="say"></span></div><h1 class="tag">Main Menu</h1></div><div class="hint"><button type="button" class="key" data-key="ArrowUp" aria-label="Previous option"><kbd>↑</kbd></button><button type="button" class="key" data-key="ArrowDown" aria-label="Next option"><kbd>↓</kbd></button>Select&nbsp; <button type="button" class="key" data-key="Enter" aria-label="Open the selected option"><kbd>Enter</kbd>OK</button></div></div>`;
   const links=[...document.querySelectorAll('#mm .opt')];$('#mm').onclick=e=>{bird.hop(34,760);if(!e.target.closest('a,button'))sfx('chirp')};
   const pick=i=>{if(i!==sel){bird.note();sfx('tick')}sel=i;links.forEach((a,j)=>a.classList.toggle('on',i===j));const y=$('#say');y.textContent=opts[i][2]+' '+opts[i][3];y.style.animation='none';y.offsetWidth;y.style.animation=''};
@@ -713,6 +820,7 @@ const press=e=>{
   else if(document.body.dataset.v==='player'&&e.key!=='Escape')profile.key(e);
   else if(document.body.dataset.v==='standings'&&e.key!=='Escape')standings.key(e);
   else if(document.body.dataset.v==='playlists'&&e.key!=='Escape')playlists.key(e);
+  else if(document.body.dataset.v==='search'){if(e.key==='Escape')location.hash='menu';else searchScreen.key(e)}
   else if(e.key==='Escape'&&!/INPUT|SELECT/.test(e.target.tagName))location.hash='menu'};
 addEventListener('keydown',e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey&&D)press(e)});
 // The key pictures on screen are buttons that do what the key does. A mouse click leaves the focus where it was.
@@ -724,13 +832,16 @@ function route(first){
   // Moving along the wheel keeps the screen and only changes who is shown.
   if(document.body.dataset.v==='player'&&/^#player-/.test(location.hash)){const q=shown().find(r=>'#player-'+player(r.p).id===location.hash);if(q){profile.go(q.p);return}}
   if(document.body.dataset.v==='standings'){const h=location.hash,o=h==='#standings'?0:/^#year-/.test(h)?h.slice(1):+(h.match(/^#league-(\d+)$/)||[])[1];if(o===0||years().some(y=>y.key===o)||D.leagues.some(l=>l.n===o)){standings.go(o);return}}
-  const [,k,v]=location.hash.match(/^#(league|year|player|rounds|round)-(.+)$/)||[0,location.hash.slice(1),''];paint=null;const go=v=>{document.body.dataset.v=v;$('#hero').hidden=true;$('#st').hidden=v!=='standings';$('#pl').hidden=v!=='player';$('#pp').hidden=v!=='playlists';$('#rg').hidden=v!=='round';$('#mm').hidden=v!=='menu'};
+  const [,k,v]=location.hash.match(/^#(league|year|player|rounds|round|song)-(.+)$/)||[0,location.hash.slice(1),''];paint=null;const go=v=>{document.body.dataset.v=v;$('#hero').hidden=true;$('#st').hidden=v!=='standings';$('#pl').hidden=v!=='player';$('#pp').hidden=v!=='playlists';$('#rg').hidden=v!=='round';$('#mm').hidden=v!=='menu';$('#se').hidden=v!=='search'};
   const p=k==='player'?D.players.findIndex(p=>p.id===v&&shown().some(r=>player(r.p)===p)):-1,r=k==='round'?D.rounds.findIndex(r=>r.n===+v):-1;
+  const sg=k==='song'&&D.songs.find(s=>details.link(s)===location.hash);if(!sg){details.inside=false;$('#sd').close()}
   if(k==='players'||p>=0){go('player');if(k==='players')part=0;profile(p>=0?p:firstPlayer())}
-  else if(k==='rounds'||r>=0){go('round');const a=v&&D.leagues.find(l=>l.n===+v);if(k==='rounds'&&v==='all')round(D.rounds.length-1,'every');else if(k==='rounds'&&a)round(a.rounds.at(-1),true);else round(r>=0?r:lastRound??D.rounds.length-1)}
+  else if(k==='rounds'||r>=0){go('round');const a=v&&D.leagues.find(l=>l.n===+v);if(k==='rounds'&&v==='all')round(D.rounds.length-1,'every');else if(k==='rounds'&&a)round(a.rounds.at(-1),true);else round(r>=0?r:lastRound??D.rounds.length-1,undefined,jump);jump=null}
   else if(k==='standings'||k==='league'&&D.leagues.some(l=>l.n===+v)){go('standings');standings(+v||0)}
   else if(k==='year'&&years().some(y=>y.key==='year-'+v)){go('standings');standings('year-'+v)}
   else if(k==='playlists'){go('playlists');playlists()}
+  else if(sg){if(from!=='search'){go('search');details.now=sg;searchScreen(true)}details(sg)}
+  else if(k==='search'){if(from==='search')$('#sel').focusOn?.(details.now);else{go('search');searchScreen(from!=='menu')}}
   else{go('menu');menu()}
   if(!first){const v=document.body.dataset.v;sfx(v===from?'tick':v==='menu'?'back':'open');scrollTo(0,0);$('#game').scrollTop=0}}
 
