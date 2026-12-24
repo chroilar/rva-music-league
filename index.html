@@ -362,7 +362,10 @@ function round(i,all,keep){
   const resort=()=>{sortBy=choices[(choices.indexOf(by)+1)%choices.length];round(i,all,songs[mod(cur)])};$('#sort').onclick=()=>{focusBack='sort';resort()};
   let acc=0,drag=null,moved=false;
   wheel.onclick=e=>{const r=e.target.closest('.row[id]');if(r&&!moved)pick(+r.dataset.k)};
-  wheel.onwheel=e=>{e.preventDefault();acc+=e.deltaMode?e.deltaY*30:e.deltaY;const st=Math.trunc(acc/60);if(st){acc-=st*60;pick(cur+Math.sign(st)*Math.min(3,Math.abs(st)))}};
+  // One notch of a mouse wheel moves one song, however far the browser says it turned. Trackpads and smooth wheels
+  // send many small turns instead, which add up to a step; leftovers are dropped after a pause or a change of direction.
+  let turned=0;wheel.onwheel=e=>{e.preventDefault();const d=e.deltaMode?e.deltaY*30:e.deltaY;if(!d)return;if(e.timeStamp-turned>200||acc*d<0)acc=0;turned=e.timeStamp;acc+=d;
+    if(Math.abs(d)>=50||Math.abs(acc)>=99){acc=0;pick(cur+Math.sign(d))}};
   wheel.onpointerdown=e=>{moved=false;if(e.pointerType!=='mouse')drag={y:e.clientY,k:cur}};
   wheel.onpointermove=e=>{if(!drag)return;const dy=drag.y-e.clientY;if(Math.abs(dy)>10&&!moved){moved=true;wheel.setPointerCapture(e.pointerId)}if(moved)pick(drag.k+Math.round(dy/52))};
   wheel.onpointerup=wheel.onpointercancel=()=>drag=null;
