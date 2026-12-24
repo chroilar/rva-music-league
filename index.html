@@ -252,10 +252,10 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 .opt.on b,.lbar button[aria-pressed=true],#rg .lo,.count,.count small,.what :is(h2,p),.diff button,.set h2,#st .opt.on .no,#pp .opt.on .qty,.now{-webkit-text-stroke:0;text-shadow:calc(var(--r)*1) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*0.951) calc(var(--r)*0.309) 0 var(--oc),calc(var(--r)*0.809) calc(var(--r)*0.588) 0 var(--oc),calc(var(--r)*0.588) calc(var(--r)*0.809) 0 var(--oc),calc(var(--r)*0.309) calc(var(--r)*0.951) 0 var(--oc),calc(var(--r)*0) calc(var(--r)*1) 0 var(--oc),calc(var(--r)*-0.309) calc(var(--r)*0.951) 0 var(--oc),calc(var(--r)*-0.588) calc(var(--r)*0.809) 0 var(--oc),calc(var(--r)*-0.809) calc(var(--r)*0.588) 0 var(--oc),calc(var(--r)*-0.951) calc(var(--r)*0.309) 0 var(--oc),calc(var(--r)*-1) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*-0.951) calc(var(--r)*-0.309) 0 var(--oc),calc(var(--r)*-0.809) calc(var(--r)*-0.588) 0 var(--oc),calc(var(--r)*-0.588) calc(var(--r)*-0.809) 0 var(--oc),calc(var(--r)*-0.309) calc(var(--r)*-0.951) 0 var(--oc),calc(var(--r)*-0) calc(var(--r)*-1) 0 var(--oc),calc(var(--r)*0.309) calc(var(--r)*-0.951) 0 var(--oc),calc(var(--r)*0.588) calc(var(--r)*-0.809) 0 var(--oc),calc(var(--r)*0.809) calc(var(--r)*-0.588) 0 var(--oc),calc(var(--r)*0.951) calc(var(--r)*-0.309) 0 var(--oc),calc(var(--r)*0.5) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*0.405) calc(var(--r)*0.294) 0 var(--oc),calc(var(--r)*0.155) calc(var(--r)*0.476) 0 var(--oc),calc(var(--r)*-0.155) calc(var(--r)*0.476) 0 var(--oc),calc(var(--r)*-0.405) calc(var(--r)*0.294) 0 var(--oc),calc(var(--r)*-0.5) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*-0.405) calc(var(--r)*-0.294) 0 var(--oc),calc(var(--r)*-0.155) calc(var(--r)*-0.476) 0 var(--oc),calc(var(--r)*0.155) calc(var(--r)*-0.476) 0 var(--oc),calc(var(--r)*0.405) calc(var(--r)*-0.294) 0 var(--oc)}
 .opt.on b{--r:4.5px;--oc:#08727d}:is(#pl,#st,#pp) .opt.on b{--r:3px}#st .opt.on .no{--r:3px;--oc:#08727d}#pp .opt.on b{--r:2.5px}#pp .opt.on .qty{--r:1.5px;--oc:#08727d}
 .lbar button[aria-pressed=true]{--r:2.5px;--oc:#33303a}#rg .lo{--r:max(1.5px,calc(var(--u)*2.5));--oc:color-mix(in srgb,var(--c) 42%,#000)}.count{--r:calc(var(--u)*4);--oc:#3a3040}.count small{--r:max(1.5px,calc(var(--u)*2.5))}
-.what :is(h2,p){--oc:#241a30}.what h2{--r:max(2.5px,calc(var(--u)*4))}.what p{--r:max(1.8px,calc(var(--u)*2.8))}.diff button{--r:1.5px;--oc:color-mix(in srgb,var(--c) 60%,#000)}.diff button.all{--oc:#4a4452}.diff .all[aria-pressed=true]{--r:3px}.diff button[aria-pressed=true]:not(.all),.diff .arr{text-shadow:none}
+.what :is(h2,p){--oc:#241a30}.what h2{--r:max(2.5px,calc(var(--u)*4))}.what p{--r:2px}.diff button{--r:1.5px;--oc:color-mix(in srgb,var(--c) 60%,#000)}.diff button.all{--oc:#4a4452}.diff .all[aria-pressed=true]{--r:3px}.diff button[aria-pressed=true]:not(.all),.diff .arr{text-shadow:none}
 .set h2{--r:1.5px;--oc:#065c69}.now{--r:2px;--oc:light-dark(#fff,#06262b)}.now a:hover{text-decoration:none!important}#mm .opt:hover{text-decoration:none!important}
-/* The lines beside the cover share one style: white, outlined, same font as the song title. */
-.what :is(h2,p){color:#fff;letter-spacing:.035em}.what p{font:800 max(15px,calc(var(--u)*25))/1.35 Rubik,"M PLUS Rounded 1c",sans-serif;word-spacing:.14em}.what p.art{padding-block:5px}.what a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
+/* The lines beside the cover share one style: white and outlined, in the rounder font, which stays readable at this size. The background lines are blurred behind them. */
+.what :is(h2,p){color:#fff;letter-spacing:.035em}.what p{font:800 max(20px,calc(var(--u)*32))/1.3 "M PLUS Rounded 1c",sans-serif;letter-spacing:.03em}.what{position:relative}.what::before{content:"";position:absolute;z-index:-1;inset:-24px -14px -24px 20px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);--m:linear-gradient(90deg,#0000,#000 40px),linear-gradient(#0000,#000 24px calc(100% - 24px),#0000);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect;pointer-events:none}.what.t1 h2{font-size:max(20px,calc(var(--u)*36));-webkit-line-clamp:4;margin-bottom:2px}.what.t1 .art{-webkit-line-clamp:2}.what.t1 p{font-size:max(18px,calc(var(--u)*28));line-height:1.2}.what.t2 a{padding-block:2px}.what.t2 p.art{-webkit-line-clamp:1;padding-block:2px}.what.t2 h2{-webkit-line-clamp:3}.what.t3 h2{-webkit-line-clamp:2}.what.t3 p{font-size:max(17px,calc(var(--u)*25))}@container (max-width:900px){.what p{font-size:17px}}.what p.art{padding-block:5px}.what a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}
 /* One line whatever the song, so the buttons stay put when it changes. */
 .now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 5px}@media(prefers-reduced-motion:no-preference){.now{animation:now .5s ease-out}@keyframes now{from{opacity:0;transform:translateX(24px)}}}
 /* Rounds on phones: the prompt folds away, so the song list gets the room. Nothing here changes wider windows. */
@@ -263,7 +263,7 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 @container (max-width:600px){
 #rg{--t:34}#rg a[href="#menu"]>kbd{font-size:0;padding:5px 8px}#rg a[href="#menu"]>kbd::before{content:"\2190";font-size:18px}
 #rg .info{gap:10px 16px;padding:12px 14px 4px}#rg .cover{width:84px;margin:4px 0 0 6px}
-#rg .what h2{font-size:19px;line-height:1.24;padding-block:1px 0;margin-bottom:3px}#rg .what .art{display:block;white-space:nowrap;text-overflow:ellipsis;padding-block:2px;font-size:14px}#rg .what p:not(.art){display:inline-block;margin-right:14px;font-size:14px}
+#rg .what h2{font-size:19px;line-height:1.24;padding-block:1px 0;margin-bottom:3px}#rg .what .art{display:block;white-space:nowrap;text-overflow:ellipsis;padding-block:2px;font-size:16px}#rg .what p:not(.art){display:inline-block;margin-right:14px;font-size:16px}
 #rg .prompt{position:relative;padding:0 22px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}#rg .prompt h3{margin:0;padding-right:26px;font-size:15px;line-height:40px;display:block;white-space:nowrap;text-overflow:ellipsis}
 .ptog{all:unset;display:block;position:absolute;inset:0 0 auto;height:40px;cursor:pointer}.ptog::after{content:"";position:absolute;right:26px;top:13px;width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}.ptog[aria-expanded=true]::after{top:18px;transform:rotate(225deg)}.ptog:focus-visible{outline:3px solid #2559d9;outline-offset:-3px}
 #rg .prompt:not(.more) :is(div,p){display:none}#rg .prompt.more{padding-bottom:10px}#rg .prompt div{font-size:14px;max-height:120px}#rg .prompt p{font-size:12px}
@@ -349,7 +349,7 @@ const coverOf=(s,a,b,big)=>s.cover?`<i class="pic" style="${cells.get(s)[big?1:0
 const star=(n,c,l,d)=>`<svg class="star" viewBox="0 0 108 104" aria-hidden="true"><path d="M54 0 68 36 106 38 76 62 88 100 54 82 20 100 32 62 2 38 40 36z" fill="${l}"/><path d="M54 0 68 36 106 38 76 62 54 56z" fill="${c}"/><path d="M54 0 68 36 106 38 76 62 88 100 54 82 20 100 32 62 2 38 40 36z" fill="none" stroke="#fff" stroke-width="2.500"/>${[10,8,6,4,2,0].map(w=>`<text x="54" y="${n>99?68:72}" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="${n>999?28:n>99?35:n>9?42:48}" ${w?`fill="${d}" stroke="${d}" stroke-width="${w}" stroke-linejoin="round"`:'fill="#fff"'}>${n}</text>`).join('')}</svg>`;
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
 let sharp=0,focusBack='',sortBy='points';
-const abc=new Intl.Collator('en',{numeric:true,ignorePunctuation:true}),sorts={points:0,name:(a,b)=>(a.blank||0)-(b.blank||0)||abc.compare(a.title,b.title)||a.r-b.r,round:(a,b)=>a.r-b.r||a.place-b.place};
+const abc=new Intl.Collator('en',{numeric:true,ignorePunctuation:true}),sorts={points:0,name:(a,b)=>(a.blank||0)-(b.blank||0)||abc.compare(a.title,b.title)||a.r-b.r,player:(a,b)=>abc.compare(player(a.p).name,player(b.p).name),round:(a,b)=>a.r-b.r||a.place-b.place};
 // i is a round; all shows every round of its league in one list, best score first,
 // and all==='every' shows every league.
 // Song previews in Spotify's own player. Nothing is asked of Spotify until someone turns them on; then resting on a
@@ -385,8 +385,9 @@ function round(i,all,keep){
   const songs=D.songs.filter(s=>every?true:all?L.rounds.includes(s.r):s.r===i);if(all)songs.sort((a,b)=>b.points-a.points||a.place-b.place||a.r-b.r);
   const n=songs.length;
   const first={};songs.forEach((x,k)=>first[x.points]??=k+1);
-  // One round has nothing to sort by round, so that choice is only offered in the ALL lists.
-  const choices=all?['points','name','round']:['points','name'],by=choices.includes(sortBy)?sortBy:'points';if(sorts[by])songs.sort(sorts[by]);
+  // A single round has one song per player, so sorting by player or round is only offered in the ALL lists.
+  // Sorted by player, each player's songs stay in points order.
+  const choices=all?['points','name','player','round']:['points','name'],by=choices.includes(sortBy)?sortBy:'points';if(sorts[by])songs.sort(sorts[by]);
   const rank=s=>all?first[s.points]:s.place,hue=j=>tint[own(j).rounds.indexOf(j)%tint.length],where=(x,k)=>k<0||x===EV?'rounds-'+x.n:'round-'+D.rounds[x.rounds[Math.min(k,x.rounds.length-1)]].n;
   const short=j=>D.rounds[j].name.split(':')[0].replace(/^([A-Za-z]+)\s*(\d)/,(m,a,b)=>a.toUpperCase()+' '+b),url=u=>/^https:\/\//.test(u||'')?u:'';
   const titleOf=R=>(R.name.match(/^[^:]*:\s*(.+)$/)||[0,R.name])[1];
@@ -402,6 +403,8 @@ function round(i,all,keep){
   // Phones show only the round's name until it is tapped.
   $('#prompt').onclick=e=>{const b=e.target.closest('.ptog');if(b)b.setAttribute('aria-expanded',$('#prompt').classList.toggle('more'))};
   const rows=new Map(),ul=$('#wrows'),wheel=$('#wheel'),what=$('#what'),thumb=box.querySelector('.bar2 i');let cur=null,shownR=-1;
+  // Very long titles: step the lettering down until it fits between the top bar and the prompt.
+  const fit=()=>{const room=$('#prompt').offsetTop-what.parentElement.offsetTop;what.className='what';for(const c of ['t1','t1 t2','t1 t2 t3']){if(what.offsetHeight<=room-6)break;what.className='what '+c}};new ResizeObserver(fit).observe(what.parentElement);
   const pick=k=>{
     if(mod(k)===n)k+=k<cur?-1:1; // the blank is never selected
     if(k===cur)return;const was=cur;cur=k;const m=mod(k),s=songs[m],R=D.rounds[s.r];
@@ -415,7 +418,7 @@ function round(i,all,keep){
     if(html){ul.insertAdjacentHTML('beforeend',html);const el=[...ul.children].slice(-fresh.length);fresh.forEach((j,x)=>{rows.set(j,el[x]);if(!far)place(el[x],was)});if(!far)ul.offsetWidth}
     for(const r of rows.values())place(r,k);
     wheel.setAttribute('aria-activedescendant','s'+k);thumb.style.height=100/n+'%';thumb.style.top=`calc(${m/Math.max(1,n-1)} * (100% - max(8px, ${100/n}%)))`;
-    preview.song(s);what.innerHTML=`<h2>${esc(s.title)}</h2><p class="art">${esc(s.artists)}</p><p>Picked by ${pLink(s.p)}</p>${all?`<p>${s.place===1?'Won':'Finished '+nth(s.place)+' in'} <a href="#round-${R.n}">${esc(short(s.r))}</a></p>`:''}${s.voted?'':`<p>Did not vote, so ${s1(s.got-s.points,'upvote point')} did not count</p>`}${s.down?`<p>${s1(s.down,'downvoter')}</p>`:''}<p><a id="listen" href="https://open.spotify.com/track/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Listen on Spotify</a></p>`;
+    preview.song(s);what.innerHTML=`<h2>${esc(s.title)}</h2><p class="art">${esc(s.artists)}</p><p>Picked by ${pLink(s.p)}</p>${all?`<p>${s.place===1?'Won':'Finished '+nth(s.place)+' in'} <a href="#round-${R.n}">${esc(short(s.r))}</a></p>`:''}${s.voted?'':`<p>Did not vote, so ${s1(s.got-s.points,'upvote point')} did not count</p>`}${s.down?`<p>${s1(s.down,'downvoter')}</p>`:''}<p><a id="listen" href="https://open.spotify.com/track/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Listen on Spotify</a></p>`;fit();
     const cv=$('#cover');cv.innerHTML=coverOf(s,...hue(s.r));
     // The small picture shows at once; the large one follows when the scrolling stops.
     clearTimeout(sharp);if(s.cover)sharp=setTimeout(()=>cv.firstElementChild?.insertAdjacentHTML('beforeend',coverOf(s,'','',true)),150);cv.style.animation='none';cv.offsetWidth;cv.style.animation=''};
