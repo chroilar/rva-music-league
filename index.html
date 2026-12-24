@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>RVA Music League</title>
+<meta name="description" content="Every round, every song and every point, all in one place.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="RVA Music League"><meta property="og:title" content="RVA Music League">
+<meta property="og:description" content="Every round, every song and every point, all in one place.">
+<meta property="og:url" content="https://chroilar.github.io/rva-music-league/"><meta property="og:image" content="https://chroilar.github.io/rva-music-league/preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RVA Music League title screen with headphones and gems"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="Leaderboard for a music league, a game where players submit songs to weekly prompts and vote on them. Opens on a rhythm-game style main menu with white slanted options over bright cyan, glass gems and a pink title bar, leading to a red gallery-style standings screen with a wheel of leagues, an orange playlists screen, a customization-style player screen with a row of headphone figures to flip through, and a song-select screen that scrolls through every round's songs. Also called standings, rankings, scoreboard or stats page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Michroma&family=Rubik:wght@800&display=swap">
@@ -242,8 +248,12 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 /* On short browser windows the whole screen shrinks a little, so the frame takes nothing out of view. */
 @media(min-width:1001px) and (max-height:820px){.scr{zoom:.9}}@media(min-width:1001px) and (max-height:720px){.scr{zoom:.82}}@media(min-width:1001px) and (max-height:670px){.scr{zoom:.79}}@media(min-width:1001px) and (max-height:600px){.scr{zoom:.74}}
 @media(max-width:1000px){.win{--gap:6px;height:auto;min-height:calc(100svh - 2*var(--gap))}#game{--H:calc(100svh - 50px);container-type:inline-size;overflow:clip}#sky svg{height:100svh}}
-/* The outline is built from shadows, because one wide stroke leaves gaps inside letters such as d and a. */
-#mm .opt.on b{-webkit-text-stroke:0;text-shadow:4.5px 0px 0 #08727d,4.35px 1.16px 0 #08727d,3.9px 2.25px 0 #08727d,3.18px 3.18px 0 #08727d,2.25px 3.9px 0 #08727d,1.16px 4.35px 0 #08727d,0px 4.5px 0 #08727d,-1.16px 4.35px 0 #08727d,-2.25px 3.9px 0 #08727d,-3.18px 3.18px 0 #08727d,-3.9px 2.25px 0 #08727d,-4.35px 1.16px 0 #08727d,-4.5px 0px 0 #08727d,-4.35px -1.16px 0 #08727d,-3.9px -2.25px 0 #08727d,-3.18px -3.18px 0 #08727d,-2.25px -3.9px 0 #08727d,-1.16px -4.35px 0 #08727d,-0px -4.5px 0 #08727d,1.16px -4.35px 0 #08727d,2.25px -3.9px 0 #08727d,3.18px -3.18px 0 #08727d,3.9px -2.25px 0 #08727d,4.35px -1.16px 0 #08727d,2.4px 0px 0 #08727d,2.08px 1.2px 0 #08727d,1.2px 2.08px 0 #08727d,0px 2.4px 0 #08727d,-1.2px 2.08px 0 #08727d,-2.08px 1.2px 0 #08727d,-2.4px 0px 0 #08727d,-2.08px -1.2px 0 #08727d,-1.2px -2.08px 0 #08727d,-0px -2.4px 0 #08727d,1.2px -2.08px 0 #08727d,2.08px -1.2px 0 #08727d}#mm .opt:hover{text-decoration:none!important}
+/* Outlined lettering. The outline is built from shadows (--r thick, in --oc), because one wide stroke leaves gaps inside letters such as d and a. */
+.opt.on b,.lbar button[aria-pressed=true],#rg .lo,.count,.count small,.what :is(h2,.art),.diff button,.set h2,#st .opt.on .no,#pp .opt.on .qty,.now{-webkit-text-stroke:0;text-shadow:calc(var(--r)*1) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*0.951) calc(var(--r)*0.309) 0 var(--oc),calc(var(--r)*0.809) calc(var(--r)*0.588) 0 var(--oc),calc(var(--r)*0.588) calc(var(--r)*0.809) 0 var(--oc),calc(var(--r)*0.309) calc(var(--r)*0.951) 0 var(--oc),calc(var(--r)*0) calc(var(--r)*1) 0 var(--oc),calc(var(--r)*-0.309) calc(var(--r)*0.951) 0 var(--oc),calc(var(--r)*-0.588) calc(var(--r)*0.809) 0 var(--oc),calc(var(--r)*-0.809) calc(var(--r)*0.588) 0 var(--oc),calc(var(--r)*-0.951) calc(var(--r)*0.309) 0 var(--oc),calc(var(--r)*-1) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*-0.951) calc(var(--r)*-0.309) 0 var(--oc),calc(var(--r)*-0.809) calc(var(--r)*-0.588) 0 var(--oc),calc(var(--r)*-0.588) calc(var(--r)*-0.809) 0 var(--oc),calc(var(--r)*-0.309) calc(var(--r)*-0.951) 0 var(--oc),calc(var(--r)*-0) calc(var(--r)*-1) 0 var(--oc),calc(var(--r)*0.309) calc(var(--r)*-0.951) 0 var(--oc),calc(var(--r)*0.588) calc(var(--r)*-0.809) 0 var(--oc),calc(var(--r)*0.809) calc(var(--r)*-0.588) 0 var(--oc),calc(var(--r)*0.951) calc(var(--r)*-0.309) 0 var(--oc),calc(var(--r)*0.5) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*0.405) calc(var(--r)*0.294) 0 var(--oc),calc(var(--r)*0.155) calc(var(--r)*0.476) 0 var(--oc),calc(var(--r)*-0.155) calc(var(--r)*0.476) 0 var(--oc),calc(var(--r)*-0.405) calc(var(--r)*0.294) 0 var(--oc),calc(var(--r)*-0.5) calc(var(--r)*0) 0 var(--oc),calc(var(--r)*-0.405) calc(var(--r)*-0.294) 0 var(--oc),calc(var(--r)*-0.155) calc(var(--r)*-0.476) 0 var(--oc),calc(var(--r)*0.155) calc(var(--r)*-0.476) 0 var(--oc),calc(var(--r)*0.405) calc(var(--r)*-0.294) 0 var(--oc)}
+.opt.on b{--r:4.5px;--oc:#08727d}:is(#pl,#st,#pp) .opt.on b{--r:3px}#st .opt.on .no{--r:3px;--oc:#08727d}#pp .opt.on b{--r:2.5px}#pp .opt.on .qty{--r:1.5px;--oc:#08727d}
+.lbar button[aria-pressed=true]{--r:2.5px;--oc:#33303a}#rg .lo{--r:max(1.5px,calc(var(--u)*2.5));--oc:color-mix(in srgb,var(--c) 42%,#000)}.count{--r:calc(var(--u)*4);--oc:#3a3040}.count small{--r:max(1.5px,calc(var(--u)*2.5))}
+.what :is(h2,.art){--r:max(2.5px,calc(var(--u)*4));--oc:#241a30}.diff button{--r:1.5px;--oc:color-mix(in srgb,var(--c) 60%,#000)}.diff button.all{--oc:#4a4452}.diff .all[aria-pressed=true]{--r:3px}.diff button[aria-pressed=true]:not(.all),.diff .arr{text-shadow:none}
+.set h2{--r:1.5px;--oc:#065c69}.now{--r:2px;--oc:light-dark(#fff,#06262b)}.now a:hover{text-decoration:none!important}#mm .opt:hover{text-decoration:none!important}
 /* One line whatever the song, so the buttons stay put when it changes. */
 .now{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 5px}@media(prefers-reduced-motion:no-preference){.now{animation:now .5s ease-out}@keyframes now{from{opacity:0;transform:translateX(24px)}}}
 /* Rounds on phones: the prompt folds away, so the song list gets the room. Nothing here changes wider windows. */
@@ -256,6 +266,18 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 .ptog{all:unset;display:block;position:absolute;inset:0 0 auto;height:40px;cursor:pointer}.ptog::after{content:"";position:absolute;right:26px;top:13px;width:8px;height:8px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}.ptog[aria-expanded=true]::after{top:18px;transform:rotate(225deg)}.ptog:focus-visible{outline:3px solid #2559d9;outline-offset:-3px}
 #rg .prompt:not(.more) :is(div,p){display:none}#rg .prompt.more{padding-bottom:10px}#rg .prompt div{font-size:14px;max-height:120px}#rg .prompt p{font-size:12px}
 #rg .diff.one{display:none}#rg .tape:has(.one){min-height:0}
+}
+/* The other screens on phones: fewer things at once. Nothing here changes wider windows. */
+@container (max-width:600px){
+a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{content:"\2190";font-size:18px}
+#mm .now{justify-self:stretch;text-align:right;margin:12px 14px 6px;max-width:none}#mm .opt small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#mm .opt b{font-size:min(29px,7.8cqw)}#mm .opt.on b{--r:3.5px}#mm .opt .face{min-height:66px}#mm .opt.on .face{min-height:70px}
+#st .lead,#st .td{display:none}#st .pl{width:60px}#st .set{margin-top:4px}
+#pl .plates{grid-template-columns:auto minmax(0,1fr);padding:0 0 0 10px;margin-top:12px}#pl .plates .bd{width:40px}#pl .plates .bd svg{width:18px;height:18px}#pl .plates .pts2{font-size:17px;padding:0 10px 0 2px}
+#pl .body{margin-top:10px!important}#pl .body .fig{width:238px}#pl .rankp{font-size:15px;bottom:9%}
+#pl .pname{position:absolute;width:1px;height:1px;padding:0;margin:0;overflow:hidden;clip-path:inset(50%)}#pl .find.wk{display:flex!important;grid-row:3;margin:8px 0 4px;width:min(330px,94%);background:linear-gradient(90deg,#f04fae 88px,#4b1a3e 88px)}#pl .find span{flex:none;width:85px;padding:0 0 0 22px}#pl .find select{flex:1;width:auto;min-width:0;font-size:16.5px;text-align:center;padding-inline:8px}
+#pl .parts :is(li:first-child,li:last-child){grid-column:auto!important}#pl .parts li b,#pl .parts li .opt.on b{font-size:14.5px!important;line-height:1.05;white-space:normal}#pl .parts li .opt.on b{--r:2.5px}#pl .parts li .face,#pl .parts li:first-child .face{padding:0 8px 0 12px;gap:6px}#pl .parts .ic{width:21px}
+#pl .reel{grid-row:5;height:142px;margin-top:4px}#pl .reel li{top:30px}#pl .set{margin-top:12px!important}
+.open .stat{grid-template-columns:1fr 1fr;gap:10px}.open .stat div{grid-template-columns:32px 1fr}.open .stat dt{font-size:12px;padding-left:17px}
 }
 /* Song previews: Spotify's own player, at the foot of the Rounds screen. --dk is the height of the bars under it. */
 #spv{position:absolute;z-index:4;right:max(16px,2.4cqw);bottom:calc(var(--dk,110px) + 12px);width:min(46%,700px);display:flex;gap:8px;align-items:stretch}
@@ -351,6 +373,10 @@ const preview=(()=>{const el=$('#spv'),can=!/claude/i.test(location.hostname);le
   const soon=()=>{clearTimeout(wait);if(on)wait=setTimeout(start,600)};
   return{show(){if(!can)return;const back=el.hidden;el.hidden=false;fit();if(back)soon()},
     song(s){if(cur&&cur.id===s.id)return;cur=s;if(!el.hidden)soon()}}})();
+// One notch of a mouse wheel is one step, however far the browser says it turned. Trackpads and smooth wheels send
+// many small turns instead, which add up to a step; leftovers are dropped after a pause or a change of direction.
+const notch=step=>{let acc=0,last=0;return e=>{e.preventDefault();const x=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,d=e.deltaMode?x*30:x;if(!d)return;
+  if(e.timeStamp-last>200||acc*d<0)acc=0;last=e.timeStamp;acc+=d;if(Math.abs(d)>=50||Math.abs(acc)>=99){acc=0;step(Math.sign(d))}}};
 function round(i,all,keep){
   const every=all==='every',EV={n:'all',name:'All leagues',rounds:[]},order=[EV,...D.leagues],own=j=>D.leagues.find(l=>l.n===D.rounds[j].league),L=every?EV:own(i),li=order.indexOf(L);if(!every)lastRound=i;
   const at=all?-1:L.rounds.indexOf(i),box=$('#rg');
@@ -396,12 +422,9 @@ function round(i,all,keep){
   const slide=e=>{const b=thumb.parentNode.getBoundingClientRect();pick(cur-mod(cur)+Math.max(0,Math.min(n-1,Math.round((e.clientY-b.top)/b.height*(n-1)))))},track=thumb.parentNode;
   track.onpointerdown=e=>{e.stopPropagation();track.setPointerCapture(e.pointerId);slide(e)};track.onpointermove=e=>{if(track.hasPointerCapture(e.pointerId))slide(e)};
   const resort=()=>{sortBy=choices[(choices.indexOf(by)+1)%choices.length];round(i,all,songs[mod(cur)])};$('#sort').onclick=()=>{focusBack='sort';resort()};
-  let acc=0,drag=null,moved=false;
+  let drag=null,moved=false;
   wheel.onclick=e=>{const r=e.target.closest('.row[id]');if(r&&!moved)pick(+r.dataset.k)};
-  // One notch of a mouse wheel moves one song, however far the browser says it turned. Trackpads and smooth wheels
-  // send many small turns instead, which add up to a step; leftovers are dropped after a pause or a change of direction.
-  let turned=0;wheel.onwheel=e=>{e.preventDefault();const d=e.deltaMode?e.deltaY*30:e.deltaY;if(!d)return;if(e.timeStamp-turned>200||acc*d<0)acc=0;turned=e.timeStamp;acc+=d;
-    if(Math.abs(d)>=50||Math.abs(acc)>=99){acc=0;pick(cur+Math.sign(d))}};
+  wheel.onwheel=notch(d=>pick(cur+d));
   wheel.onpointerdown=e=>{moved=false;if(e.pointerType!=='mouse')drag={y:e.clientY,k:cur}};
   wheel.onpointermove=e=>{if(!drag)return;const dy=drag.y-e.clientY;if(Math.abs(dy)>10&&!moved){moved=true;wheel.setPointerCapture(e.pointerId)}if(moved)pick(drag.k+Math.round(dy/52))};
   wheel.onpointerup=wheel.onpointercancel=()=>drag=null;
@@ -499,9 +522,9 @@ function profile(p){
     // The address follows once the wheel stops moving.
     clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='player'&&items[0].isConnected&&location.hash!=='#player-'+player(q).id)location.replace('#player-'+player(q).id)},250)};
   btns.forEach((b,i)=>b.onclick=()=>show(i));$('#who').onchange=e=>pick(order.indexOf(+e.target.value));
-  let acc=0,drag=null,moved=false;
+  let drag=null,moved=false;
   reel.onclick=e=>{const li=e.target.closest('li');if(li&&!moved)pick(+li.dataset.k)};
-  reel.onwheel=e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;e.preventDefault();acc+=e.deltaMode?d*30:d;const st=Math.trunc(acc/60);if(st){acc-=st*60;pick(cur+Math.sign(st))}};
+  reel.onwheel=notch(d=>pick(cur+d));
   reel.onpointerdown=e=>{moved=false;drag={x:e.clientX,k:cur}};
   reel.onpointermove=e=>{if(!drag)return;if(e.pointerType==='mouse'&&!e.buttons){drag=null;return}const dx=drag.x-e.clientX;if(Math.abs(dx)>10&&!moved){moved=true;reel.setPointerCapture(e.pointerId)}if(moved)pick(drag.k+Math.round(dx/(items[cur].offsetWidth*1.150)))};
   reel.onpointerup=reel.onpointercancel=()=>drag=null;
@@ -527,9 +550,9 @@ function standings(start){
     $('#lw').setAttribute('aria-activedescendant','lo'+k);draw=ranking(opts[k]);
     const to='#'+(opts[k]?'league-'+opts[k]:'standings');clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='standings'&&location.hash!==to)location.replace(to)},250)};
   $('#find').oninput=e=>{find=e.target.value;draw()};
-  const w=$('#lw');let acc=0,drag=null,moved=false;
+  const w=$('#lw');let drag=null,moved=false;
   w.onclick=e=>{const li=e.target.closest('li');if(li&&!moved)pick(+li.dataset.i)};
-  w.onwheel=e=>{e.preventDefault();acc+=e.deltaMode?e.deltaY*30:e.deltaY;const st=Math.trunc(acc/60);if(st){acc-=st*60;pick(cur+Math.sign(st))}};
+  w.onwheel=notch(d=>pick(cur+d));
   w.onpointerdown=e=>{moved=false;drag={y:e.clientY,k:cur}};
   w.onpointermove=e=>{if(!drag)return;if(e.pointerType==='mouse'&&!e.buttons){drag=null;return}const dy=drag.y-e.clientY;if(Math.abs(dy)>10&&!moved){moved=true;w.setPointerCapture(e.pointerId)}if(moved)pick(drag.k+Math.round(dy/60))};
   w.onpointerup=w.onpointercancel=()=>drag=null;
@@ -560,7 +583,7 @@ function ranking(n){
     const c=cols.find(c=>c[0]===sort.k),f=find.trim().toLowerCase();
     const out=rows.filter(r=>player(r.p).name.toLowerCase().includes(f)).sort((a,b)=>{const x=c[2](a),y=c[2](b);if(x==null||y==null)return (x==null)-(y==null)||a.place-b.place;return (x<y?-1:x>y?1:0)*sort.asc||a.place-b.place});
     box.querySelectorAll('th').forEach(t=>t.dataset.k===sort.k?t.setAttribute('aria-sort',sort.asc>0?'ascending':'descending'):t.removeAttribute('aria-sort'));
-    $('#rows').innerHTML=out.map(r=>`<tr><td class="pl">${medals[r.place]?star(r.place,...medals[r.place]):`<span class="num">${r.place}</span>`}${shared(rows,r)?'<span class="mv">tied</span>':''}${move(r)}</td><td class="name">${pLink(r.p)}</td><td class="pts"><div><b>${num(r.points)}</b><i class="b" style="width:${Math.max(0,r.points)/max*100}%"></i></div></td>${L?L.rounds.map(i=>{const s=cell[r.p+'|'+i];if(!s)return '<td class="zero">–</td>';const t=num(total(r,i))+(s.some(x=>!x.voted)?'*':'');return `<td>${s.some(x=>x.place===1)?`<span class="won">${t}</span>`:t}</td>`}).join('')+`<td>${r.up}</td><td>${r.down}</td>`:`<td>${(r.points/r.songs).toFixed(1)}</td><td class="${r.titles?'':'zero'}">${r.titles}</td><td class="${r.wins?'':'zero'}">${r.wins}</td><td>${r.songs}</td>`}</tr>`).join('')||`<tr><td class="l" colspan="${cols.length}">No player matches that name.</td></tr>`};
+    $('#rows').innerHTML=out.map(r=>`<tr><td class="pl">${medals[r.place]?star(r.place,...medals[r.place]):`<span class="num">${r.place}</span>`}${shared(rows,r)?'<span class="mv td">tied</span>':''}${move(r)}</td><td class="name">${pLink(r.p)}</td><td class="pts"><div><b>${num(r.points)}</b><i class="b" style="width:${Math.max(0,r.points)/max*100}%"></i></div></td>${L?L.rounds.map(i=>{const s=cell[r.p+'|'+i];if(!s)return '<td class="zero">–</td>';const t=num(total(r,i))+(s.some(x=>!x.voted)?'*':'');return `<td>${s.some(x=>x.place===1)?`<span class="won">${t}</span>`:t}</td>`}).join('')+`<td>${r.up}</td><td>${r.down}</td>`:`<td>${(r.points/r.songs).toFixed(1)}</td><td class="${r.titles?'':'zero'}">${r.titles}</td><td class="${r.wins?'':'zero'}">${r.wins}</td><td>${r.songs}</td>`}</tr>`).join('')||`<tr><td class="l" colspan="${cols.length}">No player matches that name.</td></tr>`};
   box.querySelector('thead').onclick=e=>{const t=e.target.closest('button')?.parentNode;if(!t)return;const c=cols.find(c=>c[0]===t.dataset.k);sort=sort.k===c[0]?{k:c[0],asc:-sort.asc}:{k:c[0],asc:c[3]?1:-1};draw()};
   draw();return draw}
 // Playlists: round, league (kept by year) and player playlists on the left, the songs of the selected one on the right.
