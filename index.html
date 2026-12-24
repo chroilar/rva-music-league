@@ -123,7 +123,7 @@ transform:translate(calc(var(--x)*var(--xk)*var(--u)),calc((var(--y) + var(--t))
 .plates .bd{flex:none;align-self:stretch;width:max(48px,calc(var(--u)*84));display:grid;place-items:center start;padding-left:9px;background:#50555b;clip-path:polygon(0 0,100% 0,62% 100%,0 100%);color:#fff}.plates .bd svg{width:22px;height:22px;fill:currentColor}
 .plates .pts2{flex:1;text-align:right;padding-right:calc(var(--u)*50);font:400 max(20px,calc(var(--u)*40))/1 Michroma,"M PLUS Rounded 1c",sans-serif;color:light-dark(#50555b,#e8fbff)}.pts2 small{font-size:.55em}.plates .tune{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:12px}.tune a{display:inline-block;padding:6px 0;text-decoration:none}
 .body{grid-column:2;grid-row:1/3;position:relative;display:grid;place-items:center;margin:calc(var(--u)*40) calc(var(--u)*-40) calc(var(--u)*130);pointer-events:none}
-.fig{position:relative;display:block;aspect-ratio:628/490}.body .fig{width:calc(var(--u)*690)}.open .body{margin:calc(var(--u)*100) 0 calc(var(--u)*300)}.open .body .fig{width:calc(var(--u)*620)}#pl:not(.open) .wk{display:none!important}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.orb{position:absolute;left:33.76%;top:20.41%;width:32.48%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--b)}.orb>svg{display:block;width:100%}.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 90% 60% at 50% 0,#fff6,#fff0 70%)}
+.fig{position:relative;display:block;aspect-ratio:628/490}.body .fig{width:min(calc(var(--u)*690),31cqw)}.open .body{margin:calc(var(--u)*100) 0 calc(var(--u)*300)}.open .body .fig{width:calc(var(--u)*620)}#pl:not(.open) .wk{display:none!important}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.orb{position:absolute;left:33.76%;top:20.41%;width:32.48%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--b)}.orb>svg{display:block;width:100%}.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 90% 60% at 50% 0,#fff6,#fff0 70%)}
 .rankp{position:absolute;z-index:0;left:50%;bottom:14%;transform:translateX(-50%);--e:.95em;padding:3px 5px;background:#fff;color:#fff;font:800 max(18px,calc(var(--u)*30))/1 Rubik,sans-serif;white-space:nowrap}.rankp,.rankp span{clip-path:polygon(var(--e) 0,calc(100% - var(--e)) 0,100% 50%,calc(100% - var(--e)) 100%,var(--e) 100%,0 50%)}.rankp span{display:block;min-width:7.6em;text-align:center;padding:.4em 1.5em;background:linear-gradient(#f04fae 50%,#d8247f 50%)}
 .set{grid-column:3;grid-row:2;z-index:2;align-self:end;max-height:calc(100% - var(--u)*122);margin:calc(var(--u)*18) calc(var(--u)*30) calc(var(--u)*104) 0;min-height:0;display:flex;flex-direction:column;filter:drop-shadow(0 4px 0 #0b4a5a55)}
 .set h2{margin:0;color:#fff;text-align:right;font:800 max(17px,calc(var(--u)*28))/1 Rubik,"M PLUS Rounded 1c",sans-serif;padding:7px 14px 8px;background:linear-gradient(90deg,#ffe14a 0 3%,#0000 3% 4%,#ff6fb7 4% 6%,#0000 6% 7%,#ffe14a 7% 11%,#0000 11%) 34px 9px/46% 6px no-repeat,#08899a;clip-path:polygon(22px 0,100% 0,100% 100%,0 100%,0 22px);-webkit-text-stroke:3px #065c69;paint-order:stroke}
@@ -168,7 +168,7 @@ transform:translate(calc(var(--x)*var(--xk)*var(--u)),calc((var(--y) + var(--t))
 #st .sbox{flex:0 1 auto;padding:0 12px 10px}#st thead th{position:sticky;top:0;z-index:2;background:var(--bg);box-shadow:inset 0 -2px var(--line);border:0}#st :is(th,td){padding-inline:7px;height:42px}#st .pts{min-width:104px;width:26%}#st .pl{width:98px}#st :is(th,td):last-child{padding-right:10px}
 .pl .star{position:static;width:40px;height:38px;vertical-align:middle;margin:0 -4px 0 -9px}#st .pl .num{display:inline-block;min-width:23px;text-align:center}
 #st .lead{display:none}#st :is(td,th).name{position:sticky;left:0;background:var(--bg)}#st thead th.name{z-index:3}@container (min-width:1001px) and (max-width:1500px){#st .lg1~table .pts{min-width:52px;width:auto}#st .lg1~table .pts i{display:none}#st .lg1~table .pts div{display:block;text-align:right}#st .lg1~table th.pts{text-align:right}#st .lg1~table{font-size:15px}#st .lg1~table .pl{width:88px}#st .lg1~table :is(th,td){padding-inline:5px}}#st .set .note{margin-top:10px;max-width:none}
-#st .dock{grid-column:1/-1;grid-row:2}#st .tape{background:#4b3a4ae0;border-color:#f5403f}#st .tag{background:#f5403f;text-shadow:0 3px 0 #9c1f25}#st .hint{background:#45262c;color:#ff8d8a}#st .hint kbd{background:#ff7472;color:#45161b}#st .hint .k{display:flex;align-items:center;gap:8px}
+#st .dock{grid-column:1/-1;grid-row:2}#st .tape{background:#4b3a4a;border-color:#f5403f}#st .tag{background:#f5403f;text-shadow:0 3px 0 #9c1f25}#st .hint{background:#45262c;color:#ff8d8a}#st .hint kbd{background:#ff7472;color:#45161b}#st .hint .k{display:flex;align-items:center;gap:8px}
 @media(prefers-reduced-motion:no-preference){#st .spin14 li{transition:transform .18s ease-out,width .18s,margin-top .18s}}
 @container (max-width:1000px){#st{--u:.6px;height:auto;min-height:var(--H);grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto}
 .spin14{grid-row:1;height:210px;--mid:176;overflow:clip}#st .spin14 li{width:calc(100cqw - 64px);max-width:480px;transform:translate(calc((var(--o)*14 + 40)*var(--u)),calc((var(--o)*96 + var(--g,0)*14)*var(--u)))}#st .spin14 li.on{width:calc(100cqw - 24px);max-width:520px;transform:translateX(8px)}#st .opt .face{min-height:46px}#st .opt.on .face{min-height:56px}
@@ -292,6 +292,7 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 #game:has(~#spv.live:not([hidden])) .cover{width:74%;justify-self:end}
 @media(max-width:1000px){#spv .on1{flex:1}#spv{left:10px;right:10px;width:auto;bottom:calc(var(--dk,110px) + 6px)}#spv button{min-height:40px;font-size:15px}
 #game:has(~#spv:not([hidden])) .info,#game:has(~#spv.live:not([hidden])) .info{padding-bottom:4px}#game:has(~#spv.live:not([hidden])) .cover{width:84px;justify-self:auto}#game:has(~#spv:not([hidden])) .wheel{margin-bottom:52px}#game:has(~#spv.live:not([hidden])) .wheel{margin-bottom:92px}}
+@media(min-width:911px) and (max-width:1000px){#game:has(~#spv:not([hidden])) .info{padding-bottom:58px}#game:has(~#spv.live:not([hidden])) .info{padding-bottom:98px}}
 /* The cardinal bobs, sways, sings and hops. It stands still for people who ask for less motion.
    All of it turns about the feet, at 304 524 in the picture's own units. */
 #bird,.sway,.bob{transform-origin:304px 524px}#shade{transform-origin:300px 512px}.show svg{pointer-events:none}
@@ -299,6 +300,12 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 .bob{animation:bob 3.6s ease-in-out infinite}@keyframes bob{50%{transform:scale(1.025,.965)}}
 .sway{animation:sway 7.2s ease-in-out infinite}@keyframes sway{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.6deg)}75%{transform:rotate(2.6deg)}}
 }
+/* Cleanup */
+.prompt .cut{-webkit-mask:linear-gradient(#000 calc(100% - 44px),#0000);mask:linear-gradient(#000 calc(100% - 44px),#0000)}
+@container (min-width:901px){.wheel{margin-right:-24px;-webkit-mask:linear-gradient(#0000 var(--trt,0px),#000 var(--trt,0px) calc(100% - var(--trb,0px) - 34px),#0000 calc(100% - var(--trb,0px)));mask:linear-gradient(#0000 var(--trt,0px),#000 var(--trt,0px) calc(100% - var(--trb,0px) - 34px),#0000 calc(100% - var(--trb,0px)))}}
+@container (min-width:601px) and (max-width:1100px){.lname{-webkit-line-clamp:3;font-size:15px}}
+@container (min-width:1001px){#st .lg1~table :is(th,td):nth-last-child(2){padding-left:16px}}
+@container (max-width:600px){.lname small{display:none}#pp .trk .tx small{display:block;margin:1px 0 0}}
 </style></head><body>
 <div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League</div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
@@ -311,7 +318,7 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 <div id="hero" class="panel"><h1>Loading RVA Music League</h1></div>
 </div><div id="spv" hidden role="group" aria-label="Song previews"><button type="button" class="on1" id="pvon">♪ Turn on song previews</button><div class="box"><div id="pvbox">Loading Spotify…</div></div><button type="button" class="off1" id="pvoff" aria-label="Turn off song previews"><span aria-hidden="true">✕</span>Off</button></div></div></div>
 <script>{
-const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),num=n=>n.toLocaleString('en-US').replace('-','−');
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),num=n=>(n+0).toLocaleString('en-US').replace('-','−');
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const s1=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`;
@@ -412,11 +419,15 @@ function round(i,all,keep){
   const rows=new Map(),ul=$('#wrows'),wheel=$('#wheel'),what=$('#what'),thumb=box.querySelector('.bar2 i');let cur=null,shownR=-1;
   // Very long titles: step the lettering down until it fits between the top bar and the prompt.
   const fit=()=>{const room=$('#prompt').offsetTop-what.parentElement.offsetTop;what.className='what';for(const c of ['t1','t1 t2','t1 t2 t3']){if(what.offsetHeight<=room-6)break;what.className='what '+c}};new ResizeObserver(fit).observe(what.parentElement);
+  // Song rows stop at the top bar and fade out above the round tabs.
+  const trim=()=>{const w=wheel.getBoundingClientRect(),t=box.querySelector('.lbar').getBoundingClientRect().bottom-w.top,b=w.bottom-box.querySelector('.dock').getBoundingClientRect().top;wheel.style.setProperty('--trt',Math.max(0,t)+'px');wheel.style.setProperty('--trb',Math.max(0,b)+'px')};new ResizeObserver(trim).observe(wheel);
+  // A prompt too long for its box fades at the bottom until it is scrolled to the end.
+  const about=()=>{const d=box.querySelector('.prompt div');d?.classList.toggle('cut',d.scrollHeight-d.scrollTop-d.clientHeight>4)};$('#prompt').addEventListener('scroll',about,true);new ResizeObserver(about).observe($('#prompt'));
   const pick=k=>{
     if(mod(k)===n)k+=k<cur?-1:1; // the blank is never selected
     if(k===cur)return;const was=cur;cur=k;const m=mod(k),s=songs[m],R=D.rounds[s.r];
     if(s.r!==shownR){shownR=s.r;const [c,l]=hue(s.r),T=titleOf(R);box.style.setProperty('--c',c);
-      $('#prompt').innerHTML=`<h3${T.length>70?' style="font-size:16px;-webkit-line-clamp:4"':''}>${all?esc(short(s.r))+': ':''}${esc(T)}</h3><button type="button" class="ptog" aria-expanded="${$('#prompt').classList.contains('more')}" aria-label="Show the prompt"></button><div tabindex="0" role="region" aria-label="Prompt">${esc(R.about||'No prompt text.')}</div><p>Last vote on ${day(R.date)}${url(R.url)?` · <a href="${esc(R.url)}" target="_blank" rel="noopener">Playlist on Spotify</a>`:''}</p>`}
+      $('#prompt').innerHTML=`<h3${T.length>70?' style="font-size:16px;-webkit-line-clamp:4"':''}>${all?esc(short(s.r))+': ':''}${esc(T)}</h3><button type="button" class="ptog" aria-expanded="${$('#prompt').classList.contains('more')}" aria-label="Show the prompt"></button><div tabindex="0" role="region" aria-label="Prompt">${esc(R.about||'No prompt text.')}</div><p>Last vote on ${day(R.date)}${url(R.url)?` · <a href="${esc(R.url)}" target="_blank" rel="noopener">Playlist on Spotify</a>`:''}</p>`;about()}
     // Only the rows near the selected one exist. New ones start where they were before the move, then slide in.
     const place=(r,at)=>{const o=r.dataset.k-at,on=!o;r.classList.toggle('on',on);r.style.setProperty('--x',on?32:o>0?80+(o-1)*32:5+(o+1)*32);r.style.setProperty('--y',on?0:o>0?145+(o-1)*114:-125+(o+1)*114);if(r.id)r.setAttribute('aria-selected',on)};
     const far=was===null||Math.abs(k-was)>8,lo=k-4,hi=k+7;
