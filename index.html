@@ -232,14 +232,16 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 .wheel{grid-row:3;margin:0;overflow:clip;z-index:0}#rg .dock{grid-row:4}#rg .tape{flex-wrap:wrap}.diff{flex:1 1 100%;padding:0 6px;gap:4px;background:#0003}.diff .arr{display:none}.diff button{max-width:none!important;margin-bottom:6px;font-size:13px}.diff button[aria-pressed=true]{font-size:18px}#rg .tape{border:0}#rg .hint{display:flex;justify-content:flex-start;margin-top:0;border-top:5px solid #2559d9;position:relative}#rg .tag{position:absolute;right:0;bottom:0;height:55px;min-height:0;z-index:1;font-size:26px;padding-left:64px}#rg .dock{position:relative}}
 @container (max-width:600px){th,td{padding-inline:7px}.pl{width:66px;padding-left:0}.pts{min-width:130px}}
 /* The game window: a title bar, the screen under it, and empty space around both. Screens size themselves to #game, not to the browser. */
-.win{--gap:clamp(16px,4.5vmin,52px);position:relative;isolation:isolate;margin:var(--gap);height:calc(100svh - 2*var(--gap));min-height:420px;display:flex;flex-direction:column;border-radius:12px;overflow:clip;box-shadow:0 0 0 1px light-dark(#9fb2ba,#33454e),0 18px 44px light-dark(#23424f40,#000a)}
+.win{--gap:10px;position:relative;isolation:isolate;margin:var(--gap);height:calc(100svh - 2*var(--gap));min-height:420px;display:flex;flex-direction:column;border-radius:12px;overflow:clip;box-shadow:0 0 0 1px light-dark(#9fb2ba,#33454e),0 18px 44px light-dark(#23424f40,#000a)}
+/* Room above the playlist tabs, so they hang clear of the title bar. */
+#pp .shelf{margin-top:max(16px,calc(var(--u)*30))}
 .wbar{flex:none;height:38px;display:flex;align-items:center;gap:9px;padding:0 14px;background:light-dark(#fff,#1b272d);color:light-dark(#22323a,#e8fbf9);font-weight:700;font-size:15px;white-space:nowrap}
 .wbar svg{flex:none;width:20px;height:20px}
 .scr{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 #game{--H:100cqh;flex:1;min-height:0;container-type:size;overflow:clip auto;display:flex;flex-direction:column}
 /* On short browser windows the whole screen shrinks a little, so the frame takes nothing out of view. */
-@media(min-width:1001px) and (max-height:820px){.win{--gap:22px}.scr{zoom:.9}}@media(min-width:1001px) and (max-height:720px){.win{--gap:16px}.scr{zoom:.82}}@media(min-width:1001px) and (max-height:670px){.scr{zoom:.79}}@media(min-width:1001px) and (max-height:600px){.scr{zoom:.74}}
-@media(max-width:1000px){.win{--gap:10px;height:auto;min-height:calc(100svh - 2*var(--gap))}#game{--H:calc(100svh - 58px);container-type:inline-size;overflow:clip}#sky svg{height:100svh}}
+@media(min-width:1001px) and (max-height:820px){.scr{zoom:.9}}@media(min-width:1001px) and (max-height:720px){.scr{zoom:.82}}@media(min-width:1001px) and (max-height:670px){.scr{zoom:.79}}@media(min-width:1001px) and (max-height:600px){.scr{zoom:.74}}
+@media(max-width:1000px){.win{--gap:6px;height:auto;min-height:calc(100svh - 2*var(--gap))}#game{--H:calc(100svh - 50px);container-type:inline-size;overflow:clip}#sky svg{height:100svh}}
 </style></head><body>
 <div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League</div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
