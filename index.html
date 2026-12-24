@@ -764,7 +764,7 @@ function searchScreen(back){const box=$('#se');
   inp.oninput=()=>{draw();x.hidden=!inp.value};x.hidden=!inp.value;x.onclick=()=>{inp.value='';inp.oninput();inp.focus()};
   if(back&&details.now)$('#sel').focusOn(details.now,true);else if(!matchMedia('(pointer:coarse)').matches){inp.focus();inp.select()}}
 // Votes and comments show only when votes.json is on the site with the page.
-const withVotes=false;
+const withVotes=true;
 // One song's pop-up (#song-<round>-<player id>): its round and result, and its votes and comments, which are a
 // file of their own, votes.json, fetched the first time a song is opened.
 const songKey=s=>(s.t2??=fold(s.title.replace(/\s*[(\[].*|\s+-\s.*/,'')||s.title)+'|'+fold(s.artists.split(',')[0]));
