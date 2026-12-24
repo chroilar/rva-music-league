@@ -244,6 +244,7 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 #pp .shelf{margin-top:max(16px,calc(var(--u)*30))}
 .wbar{flex:none;height:38px;display:flex;align-items:center;gap:9px;padding:0 14px;background:light-dark(#fff,#1b272d);color:light-dark(#22323a,#e8fbf9);font-weight:700;font-size:15px;white-space:nowrap}
 .wbar svg{flex:none;width:20px;height:20px}
+#snd{all:unset;box-sizing:border-box;margin-left:auto;margin-right:-8px;height:38px;padding:0 8px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:light-dark(#5a6b74,#a9bfc4)}#snd[hidden]{display:none}#snd[aria-pressed=true]{color:light-dark(#08727d,#4fe3dc)}@media(hover:hover){#snd:hover{text-decoration:underline;text-underline-offset:3px}}#snd:focus-visible{outline:3px solid #f04fae;outline-offset:-4px;border-radius:8px}#snd[aria-pressed=false] .w,#snd[aria-pressed=true] .x{display:none}
 .scr{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 #game{--H:100cqh;flex:1;min-height:0;container-type:size;overflow:clip auto;display:flex;flex-direction:column}
 /* On short browser windows the whole screen shrinks a little, so the frame takes nothing out of view. */
@@ -308,7 +309,7 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 @container (min-width:1001px){#st .lg1~table :is(th,td):nth-last-child(2){padding-left:16px}}
 @container (max-width:600px){.lname small{display:none}#pp .trk .tx small{display:block;margin:1px 0 0}}
 </style></head><body>
-<div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League</div><div class="scr">
+<div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League<button type="button" id="snd" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.500h3.500L10 3.500v13L5.500 12.500H2z" fill="currentColor"/><path class="w" d="M12.500 7a4 4 0 0 1 0 6M14.800 4.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="x" d="M13 7.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg><span></span></button></div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
 <div id="game">
 <div id="mm" hidden></div>
@@ -390,6 +391,32 @@ const preview=(()=>{const el=$('#spv'),can=!/claude/i.test(location.hostname);le
   const soon=()=>{clearTimeout(wait);if(on)wait=setTimeout(start,600)};
   return{show(){if(!can)return;const back=el.hidden;el.hidden=false;fit();if(back)soon()},
     song(s){if(cur&&cur.id===s.id)return;cur=s;if(!el.hidden)soon()}}})();
+// Menu sounds, made on the spot so there are no files to load: a tick for moving between options, a chime for opening
+// a screen, a lower one for going back, and a chirp when the cardinal is clicked. Browsers allow sound only after a
+// click, tap or key press. The sounds stay silent on Rounds while song previews are turned on. They start off; the
+// button in the title bar turns them on, and the browser remembers the choice.
+const sfx=(()=>{let ctx,out,last=0,on=false;const btn=$('#snd');const AC=window.AudioContext||window.webkitAudioContext;
+  const quiet=()=>document.body.dataset.v==='round'&&$('#spv').classList.contains('live');
+  // On iPhones "ambient" follows the silent switch and doesn't stop music that is already playing.
+  const session=()=>{try{navigator.audioSession.type=quiet()?'auto':'ambient'}catch{}};
+  const wake=()=>{if(!AC||!on)return;session();if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume().catch(()=>{})};
+  for(const t of ['pointerup','touchend','click','keydown'])addEventListener(t,wake,{capture:true,passive:true});
+  $('#pvon').addEventListener('click',session);
+  const set=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.lastElementChild.textContent=v?'Sound on':'Sound off'};
+  try{set(localStorage.getItem('rva-sound')==='on')}catch{set(false)}btn.hidden=!AC;
+  btn.onmousedown=e=>e.preventDefault(); // a click leaves the focus, and so the arrow keys, where they were
+  btn.onclick=()=>{set(!on);try{localStorage.setItem('rva-sound',on?'on':'off')}catch{}if(on){wake();play('open')}};
+  // One tone: waveform, pitch at the start and end, when it starts, how long it lasts and how loud it is.
+  const tone=(type,from,to,at,len,vol)=>{const t=ctx.currentTime+.005+at,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+len);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)};
+  const sounds={
+    tick(){tone('triangle',1480,1180,0,.055,.3)},
+    open(){tone('triangle',1318.5,1318.5,0,.16,.3);tone('triangle',1975.5,1975.5,.075,.34,.32);tone('sine',3951,3951,.075,.22,.08)},
+    back(){tone('triangle',987.8,987.8,0,.13,.3);tone('triangle',659.3,659.3,.07,.24,.32)},
+    chirp(){for(const at of [0,.16]){tone('sine',2500,4100,at,.05,.2);tone('sine',4100,2300,at+.045,.1,.26)}}};
+  const play=name=>{if(!on||!ctx||quiet()||document.hidden)return;const now=performance.now();if(name==='tick'){if(now-last<45)return;last=now}
+    if(ctx.state==='running')sounds[name]();else ctx.resume().then(()=>{if(performance.now()-now<300)sounds[name]()}).catch(()=>{})};
+  return play})();
 // One notch of a mouse wheel is one step, however far the browser says it turned. Trackpads and smooth wheels send
 // many small turns instead, which add up to a step; leftovers are dropped after a pause or a change of direction.
 const notch=step=>{let acc=0,last=0;return e=>{e.preventDefault();const x=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,d=e.deltaMode?x*30:x;if(!d)return;
@@ -426,7 +453,7 @@ function round(i,all,keep){
   const about=()=>{const d=box.querySelector('.prompt div');d?.classList.toggle('cut',d.scrollHeight-d.scrollTop-d.clientHeight>4)};$('#prompt').addEventListener('scroll',about,true);new ResizeObserver(about).observe($('#prompt'));
   const pick=k=>{
     if(mod(k)===n)k+=k<cur?-1:1; // the blank is never selected
-    if(k===cur)return;const was=cur;cur=k;const m=mod(k),s=songs[m],R=D.rounds[s.r];
+    if(k===cur)return;const was=cur;cur=k;if(was!==null)sfx('tick');const m=mod(k),s=songs[m],R=D.rounds[s.r];
     if(s.r!==shownR){shownR=s.r;const [c,l]=hue(s.r),T=titleOf(R);box.style.setProperty('--c',c);
       $('#prompt').innerHTML=`<h3${T.length>70?' style="font-size:16px;-webkit-line-clamp:4"':''}>${all?esc(short(s.r))+': ':''}${esc(T)}</h3><button type="button" class="ptog" aria-expanded="${$('#prompt').classList.contains('more')}" aria-label="Show the prompt"></button><div tabindex="0" role="region" aria-label="Prompt">${esc(R.about||'No prompt text.')}</div><p>Last vote on ${day(R.date)}${url(R.url)?` · <a href="${esc(R.url)}" target="_blank" rel="noopener">Playlist on Spotify</a>`:''}</p>`;about()}
     // Only the rows near the selected one exist. New ones start where they were before the move, then slide in.
@@ -445,7 +472,7 @@ function round(i,all,keep){
   box.onclick=e=>{const b=e.target.closest('button[data-h]');if(b){focusBack=b.id;to(b.dataset.h)}};
   const slide=e=>{const b=thumb.parentNode.getBoundingClientRect();pick(cur-mod(cur)+Math.max(0,Math.min(n-1,Math.round((e.clientY-b.top)/b.height*(n-1)))))},track=thumb.parentNode;
   track.onpointerdown=e=>{e.stopPropagation();track.setPointerCapture(e.pointerId);slide(e)};track.onpointermove=e=>{if(track.hasPointerCapture(e.pointerId))slide(e)};
-  const resort=()=>{sortBy=choices[(choices.indexOf(by)+1)%choices.length];round(i,all,songs[mod(cur)])};$('#sort').onclick=()=>{focusBack='sort';resort()};
+  const resort=()=>{sfx('tick');sortBy=choices[(choices.indexOf(by)+1)%choices.length];round(i,all,songs[mod(cur)])};$('#sort').onclick=()=>{focusBack='sort';resort()};
   let drag=null,moved=false;
   wheel.onclick=e=>{const r=e.target.closest('.row[id]');if(r&&!moved)pick(+r.dataset.k)};
   wheel.onwheel=notch(d=>pick(cur+d));
@@ -526,10 +553,10 @@ function profile(p){
   <h1 class="pname" id="pname" aria-live="polite"></h1>
   <div class="dock"><p class="tag" aria-hidden="true">Players</p><div class="hint"><span class="k">${plKey('ArrowUp','↑','Previous option')}${plKey('ArrowDown','↓','Next option')}Select&nbsp; <span class="k wk">${plKey('ArrowLeft','←','Previous player')}${plKey('ArrowRight','→','Next player')}Player&nbsp;</span></span><a href="#menu"><kbd>Esc</kbd>Back</a></div></div>`;
   const items=[...box.querySelectorAll('.reel li')],reel=$('#reel'),btns=[...box.querySelectorAll('.parts button')];
-  const show=i=>{part=(i+parts.length)%parts.length;const q=order[cur];box.className=part?'':'open';ro.disconnect();paint=null;btns.forEach((b,j)=>{b.classList.toggle('on',j===part);b.setAttribute('aria-pressed',j===part)});
+  const show=i=>{if((i+parts.length)%parts.length!==part)sfx('tick');part=(i+parts.length)%parts.length;const q=order[cur];box.className=part?'':'open';ro.disconnect();paint=null;btns.forEach((b,j)=>{b.classList.toggle('on',j===part);b.setAttribute('aria-pressed',j===part)});
     $('#pttl').textContent=part?parts[part][0]:'Current Player';const s=$('#sbox');s.innerHTML=parts[part][2](q);s.scrollTop=0;if($('#chart'))chart(D.songs.filter(x=>x.p===q))};
   const pick=k=>{
-    k=(k%n+n)%n;if(k===cur)return;cur=k;const q=order[k],r=D.overall.find(x=>x.p===q),b=bestOf(q)[0];
+    k=(k%n+n)%n;if(k===cur)return;if(cur>=0)sfx('tick');cur=k;const q=order[k],r=D.overall.find(x=>x.p===q),b=bestOf(q)[0];
     // The wheel is a loop, so every player always has neighbors on both sides.
     items.forEach((el,j)=>{let o=((j-k)%n+n)%n;if(o>n/2)o-=n;el.style.setProperty('--o',o);el.style.setProperty('--g',Math.sign(o));el.style.display=Math.abs(o)>7?'none':'';el.classList.toggle('on',!o);el.setAttribute('aria-selected',!o)});
     $('#rl').setAttribute('aria-activedescendant','pc'+k);$('#who').value=q;$('#pname').textContent=player(q).name;
@@ -561,7 +588,7 @@ function standings(start){
   <div class="dock"><div class="tape"><div class="run" aria-hidden="true"><span id="stsay"></span></div><h1 class="tag">Standings</h1></div><div class="hint"><span class="k">${plKey('ArrowUp','↑','Previous ranking')}${plKey('ArrowDown','↓','Next ranking')}Select&nbsp;</span><a href="#menu"><kbd>Esc</kbd>Back</a></div></div>`;
   let draw;
   const pick=k=>{
-    k=(k%n+n)%n;if(k===cur)return;cur=k;
+    k=(k%n+n)%n;if(k===cur)return;if(cur>=0)sfx('tick');cur=k;
     [...box.querySelectorAll('.spin14 li')].forEach((el,j)=>{let o=((j-k)%n+n)%n;if(o>n-4)o-=n;el.style.setProperty('--o',o);el.style.setProperty('--g',Math.sign(o));el.style.visibility=o>7?'hidden':'';el.classList.toggle('on',!o);el.firstElementChild.classList.toggle('on',!o);el.setAttribute('aria-selected',!o)});
     $('#lw').setAttribute('aria-activedescendant','lo'+k);draw=ranking(opts[k]);
     const to='#'+(opts[k]?'league-'+opts[k]:'standings');clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='standings'&&location.hash!==to)location.replace(to)},250)};
@@ -625,12 +652,12 @@ function playlists(){
   const bars=box.querySelectorAll('.lbar3'),L=$('#plr'),R=$('#trr'),leanL=lean(L,bars[0]),leanR=lean(R,bars[1]);
   let cur=-1,set;
   const pick=(k,jump)=>{
-    k=Math.max(0,Math.min(set.length-1,k));if(k===cur)return;const li=$('#pll').children;if(cur>=0&&li[cur]){li[cur].firstElementChild.classList.remove('on');li[cur].setAttribute('aria-selected',false)}
+    k=Math.max(0,Math.min(set.length-1,k));if(k===cur)return;if(!jump)sfx('tick');const li=$('#pll').children;if(cur>=0&&li[cur]){li[cur].firstElementChild.classList.remove('on');li[cur].setAttribute('aria-selected',false)}
     cur=plAt[plTab]=k;const x=set[k],el=li[k];el.firstElementChild.classList.add('on');el.setAttribute('aria-selected',true);L.setAttribute('aria-activedescendant','pli'+k);
     const top=el.offsetTop,h=el.offsetHeight,pad=h*.6;if(jump)L.scrollTop=top-L.clientHeight/2+h/2;else if(top-pad<L.scrollTop)L.scrollTop=top-pad;else if(top+h+pad>L.scrollTop+L.clientHeight)L.scrollTop=top+h+pad-L.clientHeight;
     $('#trkh').textContent='Song List';$('#trl').innerHTML=x.songs.map((s,i)=>`<li><span class="ix${i>998?' xl':''}">${i+1}</span><span class="tx">${song(s)} <small>${esc(s.artists)}</small></span></li>`).join('')+'<li class="nul" aria-hidden="true"></li>'.repeat(Math.max(0,12-x.songs.length));R.scrollTop=0;
     $('#plgo').innerHTML=x.url?`<a class="play" id="plopen" href="${esc(x.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500 21 12 6 20.500z"/></svg>Open on Spotify</a>`:'<p class="play off">Link coming soon</p>';leanL();leanR()};
-  const tab=i=>{plTab=(i+3)%3;set=sets[plTab];cur=-1;for(let j=0;j<3;j++)$('#ptb'+j).setAttribute('aria-pressed',j===plTab);L.setAttribute('aria-label',plTabs[plTab]);
+  const tab=i=>{if((i+3)%3!==plTab)sfx('tick');plTab=(i+3)%3;set=sets[plTab];cur=-1;for(let j=0;j<3;j++)$('#ptb'+j).setAttribute('aria-pressed',j===plTab);L.setAttribute('aria-label',plTabs[plTab]);
     $('#pll').innerHTML=set.map((x,k)=>`<li role="option" id="pli${k}" data-k="${k}" aria-selected="false"><span class="opt"><span class="rim"><span class="face"><b>${esc(x.name)}</b><span class="qty">${x.note?`<i class="rng">${x.note} &nbsp; </i>`:''}♪ ${s1(x.songs.length,'song')}</span></span></span></span></li>`).join('');pick(plAt[plTab],true)};
   [0,1,2].forEach(i=>$('#ptb'+i).onclick=()=>tab(i));
   $('#pll').onclick=e=>{const li=e.target.closest('li');if(li)pick(+li.dataset.k)};
@@ -659,8 +686,8 @@ function menu(){
    ['rounds','Rounds','Every prompt, pick and score.',`Latest: ${last.name}, ${won.length>3?`a ${won.length}-way tie for the win`:'won by '+names(won.map(s=>s.p))}.`],
    ['playlists','Playlists','Every playlist to play on Spotify, by round, league or player.','']];
   $('#mm').innerHTML=`<p class="now" id="now"></p><ul>${opts.map((o,i)=>`<li style="--i:${i}"><a class="opt" href="#${o[0]}" aria-describedby="d${i}"><span class="rim"><span class="face">${icon(o[0])}<span><b>${esc(o[1])}</b><small id="d${i}">${esc(o[3]||o[2])}</small></span></span></span></a></li>`).join('')}</ul><div class="show">${art()}</div><div class="dock"><div class="tape"><div class="run" aria-hidden="true"><span id="say"></span></div><h1 class="tag">Main Menu</h1></div><div class="hint"><button type="button" class="key" data-key="ArrowUp" aria-label="Previous option"><kbd>↑</kbd></button><button type="button" class="key" data-key="ArrowDown" aria-label="Next option"><kbd>↓</kbd></button>Select&nbsp; <button type="button" class="key" data-key="Enter" aria-label="Open the selected option"><kbd>Enter</kbd>OK</button></div></div>`;
-  const links=[...document.querySelectorAll('#mm .opt')];$('#mm').onclick=()=>bird.hop(34,760);
-  const pick=i=>{if(i!==sel)bird.note();sel=i;links.forEach((a,j)=>a.classList.toggle('on',i===j));const y=$('#say');y.textContent=opts[i][2]+' '+opts[i][3];y.style.animation='none';y.offsetWidth;y.style.animation=''};
+  const links=[...document.querySelectorAll('#mm .opt')];$('#mm').onclick=e=>{bird.hop(34,760);if(!e.target.closest('a,button'))sfx('chirp')};
+  const pick=i=>{if(i!==sel){bird.note();sfx('tick')}sel=i;links.forEach((a,j)=>a.classList.toggle('on',i===j));const y=$('#say');y.textContent=opts[i][2]+' '+opts[i][3];y.style.animation='none';y.offsetWidth;y.style.animation=''};
   links.forEach((a,i)=>{a.onpointerenter=a.onfocus=()=>{if(i!==sel)pick(i)}});pick(sel);
   // The song line shows round winners in random order: a new one every 8 seconds and on every visit. It waits while pointed at.
   const now=$('#now');let bag=[];
@@ -680,6 +707,7 @@ addEventListener('mousedown',e=>{if(e.target.closest('.key'))e.preventDefault()}
 addEventListener('click',e=>{const b=e.target.closest('.key');if(!b)return;if(b===document.activeElement)focusBack=b.id;press({key:b.dataset.key,target:document.body,preventDefault(){}})});
 
 function route(first){
+  const from=document.body.dataset.v;
   // Moving along the wheel keeps the screen and only changes who is shown.
   if(document.body.dataset.v==='player'&&/^#player-/.test(location.hash)){const q=shown().find(r=>'#player-'+player(r.p).id===location.hash);if(q){profile.go(q.p);return}}
   if(document.body.dataset.v==='standings'){const o=location.hash==='#standings'?0:+(location.hash.match(/^#league-(\d+)$/)||[])[1];if(o===0||D.leagues.some(l=>l.n===o)){standings.go(o);return}}
@@ -690,7 +718,7 @@ function route(first){
   else if(k==='standings'||k==='league'&&D.leagues.some(l=>l.n===+v)){go('standings');standings(+v||0)}
   else if(k==='playlists'){go('playlists');playlists()}
   else{go('menu');menu()}
-  if(!first){scrollTo(0,0);$('#game').scrollTop=0}}
+  if(!first){const v=document.body.dataset.v;sfx(v===from?'tick':v==='menu'?'back':'open');scrollTo(0,0);$('#game').scrollTop=0}}
 
 fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;D.songs.forEach(s=>{if(!s.title){s.blank=1;s.title='(Title missing)'}});layCovers();route(true);addEventListener('hashchange',()=>route())}).catch(()=>{$('#hero').innerHTML='<h1>The standings did not load</h1><p class="sub">Reload the page to try again.</p>'});
 }</script></body></html>
