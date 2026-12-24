@@ -475,15 +475,18 @@ const preview=(()=>{const el=$('#spv'),can=!/claude/i.test(location.hostname);le
   sys.addEventListener('change',show);new MutationObserver(show).observe(root,{attributeFilter:['data-theme']});show()}
 const sfx=(()=>{let ctx,out,last=0,on=false;const btn=$('#snd');const AC=window.AudioContext||window.webkitAudioContext;
   const quiet=()=>document.body.dataset.v==='round'&&$('#spv').classList.contains('live');
-  // On iPhones "ambient" follows the silent switch and doesn't stop music that is already playing.
-  const session=()=>{try{navigator.audioSession.type=quiet()?'auto':'ambient'}catch{}};
+  // iPhones mute a page's sounds in silent mode unless it says "playback", which also pauses other music. So it does
+  // that only while the sound is on, and lets go of the audio when the sound is turned off or the page is left.
+  const session=()=>{try{navigator.audioSession.type=on&&!quiet()?'playback':'auto'}catch{}};
+  const rest=()=>{if(ctx?.state==='running')ctx.suspend().catch(()=>{})};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)rest()});
   const wake=()=>{if(!AC||!on)return;session();if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume().catch(()=>{})};
   for(const t of ['pointerup','touchend','click','keydown'])addEventListener(t,wake,{capture:true,passive:true});
   $('#pvon').addEventListener('click',session);
   const set=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.lastElementChild.textContent=v?'Sound on':'Sound off'};
   try{set(localStorage.getItem('rva-sound')==='on')}catch{set(false)}btn.hidden=!AC;
   btn.onmousedown=e=>e.preventDefault(); // a click leaves the focus, and so the arrow keys, where they were
-  btn.onclick=()=>{set(!on);try{localStorage.setItem('rva-sound',on?'on':'off')}catch{}if(on){wake();play('open')}};
+  btn.onclick=()=>{set(!on);try{localStorage.setItem('rva-sound',on?'on':'off')}catch{}if(on){wake();play('open')}else{rest();session()}};
   // One tone: waveform, pitch at the start and end, when it starts, how long it lasts and how loud it is.
   const tone=(type,from,to,at,len,vol)=>{const t=ctx.currentTime+.005+at,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+len);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)};
