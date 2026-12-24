@@ -410,6 +410,12 @@ const sfx=(()=>{let ctx,out,last=0;const AC=window.AudioContext||window.webkitAu
     chirp(){for(const at of [0,.16]){tone('sine',2500,4100,at,.05,.2);tone('sine',4100,2300,at+.045,.1,.26)}}};
   return name=>{if(!ctx||quiet()||document.hidden)return;const now=performance.now();if(name==='tick'){if(now-last<45)return;last=now}
     if(ctx.state==='running')sounds[name]();else ctx.resume().then(()=>{if(performance.now()-now<300)sounds[name]()}).catch(()=>{})}})();
+// Pointing at an option ticks too (mouse only; the main menu does this itself, because pointing selects there).
+// A list that slides along under a mouse that isn't moving makes no extra sound, and neither does the option already selected.
+{const options='.parts .opt,.reel li,.spin14 li,.ptabs button:not(.key),#pll li,.row[id],.tabs button,.diff button:not(:disabled),#sort';let x=-1,y=-1;
+addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const still=e.screenX===x&&e.screenY===y;x=e.screenX;y=e.screenY;const o=e.target.closest?.(options);
+  if(still||e.buttons||!o||o.contains(e.relatedTarget)||o.matches('.on,[aria-pressed=true],[aria-selected=true]'))return;sfx('tick')});
+addEventListener('pointermove',e=>{x=e.screenX;y=e.screenY},{passive:true})}
 // One notch of a mouse wheel is one step, however far the browser says it turned. Trackpads and smooth wheels send
 // many small turns instead, which add up to a step; leftovers are dropped after a pause or a change of direction.
 const notch=step=>{let acc=0,last=0;return e=>{e.preventDefault();const x=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,d=e.deltaMode?x*30:x;if(!d)return;
