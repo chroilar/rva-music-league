@@ -244,6 +244,7 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 #pp .shelf{margin-top:max(16px,calc(var(--u)*30))}
 .wbar{flex:none;height:38px;display:flex;align-items:center;gap:9px;padding:0 14px;background:light-dark(#fff,#1b272d);color:light-dark(#22323a,#e8fbf9);font-weight:700;font-size:15px;white-space:nowrap}
 .wbar svg{flex:none;width:20px;height:20px}
+#snd{all:unset;box-sizing:border-box;margin-left:auto;margin-right:-8px;height:38px;padding:0 8px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;color:light-dark(#5a6b74,#a9bfc4)}#snd[hidden]{display:none}#snd[aria-pressed=true]{color:light-dark(#08727d,#4fe3dc)}@media(hover:hover){#snd:hover{text-decoration:underline;text-underline-offset:3px}}#snd:focus-visible{outline:3px solid #f04fae;outline-offset:-4px;border-radius:8px}#snd[aria-pressed=false] .w,#snd[aria-pressed=true] .x{display:none}
 .scr{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
 #game{--H:100cqh;flex:1;min-height:0;container-type:size;overflow:clip auto;display:flex;flex-direction:column}
 /* On short browser windows the whole screen shrinks a little, so the frame takes nothing out of view. */
@@ -308,7 +309,7 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 @container (min-width:1001px){#st .lg1~table :is(th,td):nth-last-child(2){padding-left:16px}}
 @container (max-width:600px){.lname small{display:none}#pp .trk .tx small{display:block;margin:1px 0 0}}
 </style></head><body>
-<div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League</div><div class="scr">
+<div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League<button type="button" id="snd" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.500h3.500L10 3.500v13L5.500 12.500H2z" fill="currentColor"/><path class="w" d="M12.500 7a4 4 0 0 1 0 6M14.800 4.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="x" d="M13 7.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg><span></span></button></div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
 <div id="game">
 <div id="mm" hidden></div>
@@ -392,14 +393,19 @@ const preview=(()=>{const el=$('#spv'),can=!/claude/i.test(location.hostname);le
     song(s){if(cur&&cur.id===s.id)return;cur=s;if(!el.hidden)soon()}}})();
 // Menu sounds, made on the spot so there are no files to load: a tick for moving between options, a chime for opening
 // a screen, a lower one for going back, and a chirp when the cardinal is clicked. Browsers allow sound only after a
-// click, tap or key press. The sounds stay silent on Rounds while song previews are turned on.
-const sfx=(()=>{let ctx,out,last=0;const AC=window.AudioContext||window.webkitAudioContext;
+// click, tap or key press. The sounds stay silent on Rounds while song previews are turned on. They start off; the
+// button in the title bar turns them on, and the browser remembers the choice.
+const sfx=(()=>{let ctx,out,last=0,on=false;const btn=$('#snd');const AC=window.AudioContext||window.webkitAudioContext;
   const quiet=()=>document.body.dataset.v==='round'&&$('#spv').classList.contains('live');
   // On iPhones "ambient" follows the silent switch and doesn't stop music that is already playing.
   const session=()=>{try{navigator.audioSession.type=quiet()?'auto':'ambient'}catch{}};
-  const wake=()=>{if(!AC)return;session();if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume().catch(()=>{})};
+  const wake=()=>{if(!AC||!on)return;session();if(!ctx){ctx=new AC();out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination)}if(ctx.state!=='running')ctx.resume().catch(()=>{})};
   for(const t of ['pointerup','touchend','click','keydown'])addEventListener(t,wake,{capture:true,passive:true});
   $('#pvon').addEventListener('click',session);
+  const set=v=>{on=v;btn.setAttribute('aria-pressed',v);btn.lastElementChild.textContent=v?'Sound on':'Sound off'};
+  try{set(localStorage.getItem('rva-sound')==='on')}catch{set(false)}btn.hidden=!AC;
+  btn.onmousedown=e=>e.preventDefault(); // a click leaves the focus, and so the arrow keys, where they were
+  btn.onclick=()=>{set(!on);try{localStorage.setItem('rva-sound',on?'on':'off')}catch{}if(on){wake();play('open')}};
   // One tone: waveform, pitch at the start and end, when it starts, how long it lasts and how loud it is.
   const tone=(type,from,to,at,len,vol)=>{const t=ctx.currentTime+.005+at,o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(from,t);o.frequency.exponentialRampToValueAtTime(to,t+len);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)};
@@ -408,14 +414,9 @@ const sfx=(()=>{let ctx,out,last=0;const AC=window.AudioContext||window.webkitAu
     open(){tone('triangle',1318.5,1318.5,0,.16,.3);tone('triangle',1975.5,1975.5,.075,.34,.32);tone('sine',3951,3951,.075,.22,.08)},
     back(){tone('triangle',987.8,987.8,0,.13,.3);tone('triangle',659.3,659.3,.07,.24,.32)},
     chirp(){for(const at of [0,.16]){tone('sine',2500,4100,at,.05,.2);tone('sine',4100,2300,at+.045,.1,.26)}}};
-  return name=>{if(!ctx||quiet()||document.hidden)return;const now=performance.now();if(name==='tick'){if(now-last<45)return;last=now}
-    if(ctx.state==='running')sounds[name]();else ctx.resume().then(()=>{if(performance.now()-now<300)sounds[name]()}).catch(()=>{})}})();
-// Pointing at an option ticks too (mouse only; the main menu does this itself, because pointing selects there).
-// A list that slides along under a mouse that isn't moving makes no extra sound, and neither does the option already selected.
-{const options='.parts .opt,.reel li,.spin14 li,.ptabs button:not(.key),#pll li,.row[id],.tabs button,.diff button:not(:disabled),#sort';let x=-1,y=-1;
-addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const still=e.screenX===x&&e.screenY===y;x=e.screenX;y=e.screenY;const o=e.target.closest?.(options);
-  if(still||e.buttons||!o||o.contains(e.relatedTarget)||o.matches('.on,[aria-pressed=true],[aria-selected=true]'))return;sfx('tick')});
-addEventListener('pointermove',e=>{x=e.screenX;y=e.screenY},{passive:true})}
+  const play=name=>{if(!on||!ctx||quiet()||document.hidden)return;const now=performance.now();if(name==='tick'){if(now-last<45)return;last=now}
+    if(ctx.state==='running')sounds[name]();else ctx.resume().then(()=>{if(performance.now()-now<300)sounds[name]()}).catch(()=>{})};
+  return play})();
 // One notch of a mouse wheel is one step, however far the browser says it turned. Trackpads and smooth wheels send
 // many small turns instead, which add up to a step; leftovers are dropped after a pause or a change of direction.
 const notch=step=>{let acc=0,last=0;return e=>{e.preventDefault();const x=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,d=e.deltaMode?x*30:x;if(!d)return;
