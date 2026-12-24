@@ -529,7 +529,7 @@ const pfDefs=`<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <g id="pft"><path d="${tail}" style="fill:var(--b);stroke:var(--d)" stroke-width="3"/><path d="${tail}" fill="url(#pfs)"/><path d="M160 250C96 246 72 310 84 384 90 436 66 480 40 512M170 266C118 272 98 320 106 386 112 440 96 476 74 508" fill="none" style="stroke:var(--a)" stroke-width="5"/></g>
 <g id="pf"><g fill="#fff" stroke="#fff" stroke-width="26" stroke-linejoin="round"><path d="${tail}"/><path d="${tail}" transform="matrix(-1 0 0 1 600 0)"/><path d="${arch}" fill="none" stroke-width="56"/>${ears(142,'')}${ears(404,'')}<circle cx="300" cy="262" r="112"/></g><use href="#pft"/><use href="#pft" transform="matrix(-1 0 0 1 600 0)"/>
 <path d="${arch}" fill="none" stroke="#263238" stroke-width="30"/><path d="${arch}" fill="none" stroke="#5d747e" stroke-width="7" transform="translate(0 -6)"/><circle cx="300" cy="262" r="110" style="fill:var(--d)"/>${ears(142,'fill="#263238"')}${ears(404,'fill="#263238"')}<rect x="152" y="228" width="18" height="76" rx="9" style="fill:var(--a)"/><rect x="430" y="228" width="18" height="76" rx="9" style="fill:var(--a)"/></g></defs></svg>`;
-const glyph={module:'M12 2.500a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6.500 12h11l3 5.500-3 1.500-1.500-2.500V22H8v-5.500L6.500 19l-3-1.500z',place:'M7 3h10v2h4v3a4 4 0 0 1-4.300 4A5.500 5.500 0 0 1 13 14.900V18h4v3H7v-3h4v-3.100A5.500 5.500 0 0 1 7.300 12 4 4 0 0 1 3 8V5h4zM5 7v1a2 2 0 0 0 2 2V7zm12 0v3a2 2 0 0 0 2-2V7z',points:'M12 2l3 6.500 7 .800-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.800z',per:'M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z',crown:'M3 7l5 4 4-7 4 7 5-4-2 11H5zM5 19h14v2H5z',medal:'M7 2h4l1 4 1-4h4l-2.500 7a6.500 6.500 0 1 1-5 0zM12 11.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',note:'M8 5.500 20 3v13.500a3 2.600 0 1 1-2-2.400V8l-8 1.700v8.800a3 2.600 0 1 1-2-2.400z',votes:'M12 21C4 15 2 11.500 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.500-2 7-10 13z',all:'M3 5h3v3H3zM8 5h13v3H8zM3 10.500h3v3H3zM8 10.500h13v3H8zM3 16h3v3H3zM8 16h13v3H8z'};
+const glyph={cal:'M7 2h2.500v2h5V2H17v2h4v17H3V4h4zM5.500 9.500v9h13v-9zM7.500 11.500h3v2.500h-3zM13.500 11.500h3v2.500h-3zM7.500 15.200h3v2h-3z',module:'M12 2.500a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM6.500 12h11l3 5.500-3 1.500-1.500-2.500V22H8v-5.500L6.500 19l-3-1.500z',place:'M7 3h10v2h4v3a4 4 0 0 1-4.300 4A5.500 5.500 0 0 1 13 14.900V18h4v3H7v-3h4v-3.100A5.500 5.500 0 0 1 7.300 12 4 4 0 0 1 3 8V5h4zM5 7v1a2 2 0 0 0 2 2V7zm12 0v3a2 2 0 0 0 2-2V7z',points:'M12 2l3 6.500 7 .800-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.800z',per:'M4 20V11h4v9zM10 20V4h4v16zM16 20v-6h4v6z',crown:'M3 7l5 4 4-7 4 7 5-4-2 11H5zM5 19h14v2H5z',medal:'M7 2h4l1 4 1-4h4l-2.500 7a6.500 6.500 0 1 1-5 0zM12 11.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z',note:'M8 5.500 20 3v13.500a3 2.600 0 1 1-2-2.400V8l-8 1.700v8.800a3 2.600 0 1 1-2-2.400z',votes:'M12 21C4 15 2 11.500 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 3.500-2 7-10 13z',all:'M3 5h3v3H3zM8 5h13v3H8zM3 10.500h3v3H3zM8 10.500h13v3H8zM3 16h3v3H3zM8 16h13v3H8z'};
 const gl=(k,c='')=>`<svg class="${c}" viewBox="1 1 22 22" aria-hidden="true"><path fill-rule="evenodd" d="${glyph[k]}"/></svg>`;
 const songRow=(s,ep)=>`<li><span class="cv">${coverOf(s,'#1fc3c0','#b8fff6')}</span><span>${song(s)}<small>${esc(s.artists)}</small><small>${rLink(s.r)}</small></span><span class="r"><b>${num(s.points)}</b> pt${s.voted?'':'*'}<small>${s.place===1?'<span class="won">Won</span>':nth(s.place)}</small></span></li>`;
 const forfeits=mine=>mine.some(s=>!s.voted)?'<p class="note">* Did not vote that round, so upvotes did not count.</p>':'';
@@ -582,12 +582,14 @@ function profile(p){
     if((k==='ArrowLeft'||k==='ArrowRight')&&!part){e.preventDefault();pick(cur+(k==='ArrowLeft'?-1:1))}
     else if((k==='ArrowUp'||k==='ArrowDown')&&!e.target.closest?.('.sbox')){e.preventDefault();show(part+(k==='ArrowUp'?-1:1));if(e.target!==document.body)btns[part].focus({preventScroll:true})}};
   pick(order.indexOf(p))}
-// Standings: All Time and every league on a wheel of buttons, with the chosen ranking beside it.
+// Standings: All Time, each year and every league on a wheel of buttons, with the chosen ranking beside it.
+// The years come from data.json, each with its own ranking; key is also the address, as in #year-1.
+const years=()=>D.years.map((y,i)=>({...y,key:'year-'+i,label:y.name.replace(/^.*:\s*/,'')})).filter(y=>y.rows);
 function standings(start){
-  const box=$('#st'),opts=[0,...D.leagues.map(l=>l.n)],n=opts.length;let cur=-1,settle=0;
+  const box=$('#st'),opts=[0,...years().map(y=>y.key),...D.leagues.map(l=>l.n)],n=opts.length;let cur=-1,settle=0;
   const label=l=>l.name.replace(/^Music League [\d.]+: /,'');
   box.innerHTML=`<svg class="gems" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${gem(1800,80,100,12,'b',.95)}${gem(150,820,105,-20,'')}</svg>
-  <div class="spin14" id="lw" tabindex="0" role="listbox" aria-label="Rankings">${`<ul role="presentation">${opts.map((o,i)=>{const L=D.leagues.find(l=>l.n===o),t=L?label(L):'All Time';return `<li role="option" id="lo${i}" data-i="${i}" aria-label="${esc(L?L.name:t)}"><span class="opt${t.length>16?' long':''}"><span class="rim"><span class="face">${L?`<i class="no">${L.n}</i>`:gl('crown','ic')}<b>${esc(t)}</b></span></span></span></li>`}).join('')}</ul>`}</div>
+  <div class="spin14" id="lw" tabindex="0" role="listbox" aria-label="Rankings">${`<ul role="presentation">${opts.map((o,i)=>{const L=D.leagues.find(l=>l.n===o),Y=years().find(y=>y.key===o),t=L?label(L):Y?Y.label:'All Time';return `<li role="option" id="lo${i}" data-i="${i}" aria-label="${esc(L?L.name:t)}"><span class="opt${t.length>16?' long':''}"><span class="rim"><span class="face">${L?`<i class="no">${L.n}</i>`:gl(Y?'cal':'crown','ic')}<b>${esc(t)}</b></span></span></span></li>`}).join('')}</ul>`}</div>
   <section class="set" aria-labelledby="sttl"><label class="look" for="find">Find<input id="find" type="search" autocomplete="off" aria-label="Find a player" value="${esc(find)}"></label><h2 id="sttl"></h2><div class="sbox" id="sbox2" tabindex="0" role="region" aria-labelledby="sttl"></div></section>
   <div class="dock"><div class="tape"><div class="run" aria-hidden="true"><span id="stsay"></span></div><h1 class="tag">Standings</h1></div><div class="hint"><span class="k">${plKey('ArrowUp','↑','Previous ranking')}${plKey('ArrowDown','↓','Next ranking')}Select&nbsp;</span><a href="#menu"><kbd>Esc</kbd>Back</a></div></div>`;
   let draw;
@@ -595,7 +597,7 @@ function standings(start){
     k=(k%n+n)%n;if(k===cur)return;if(cur>=0)sfx('tick');cur=k;
     [...box.querySelectorAll('.spin14 li')].forEach((el,j)=>{let o=((j-k)%n+n)%n;if(o>n-4)o-=n;el.style.setProperty('--o',o);el.style.setProperty('--g',Math.sign(o));el.style.visibility=o>7?'hidden':'';el.classList.toggle('on',!o);el.firstElementChild.classList.toggle('on',!o);el.setAttribute('aria-selected',!o)});
     $('#lw').setAttribute('aria-activedescendant','lo'+k);draw=ranking(opts[k]);
-    const to='#'+(opts[k]?'league-'+opts[k]:'standings');clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='standings'&&location.hash!==to)location.replace(to)},250)};
+    const to='#'+(opts[k]?(opts[k]>0?'league-':'')+opts[k]:'standings');clearTimeout(settle);settle=setTimeout(()=>{if(document.body.dataset.v==='standings'&&location.hash!==to)location.replace(to)},250)};
   $('#find').oninput=e=>{find=e.target.value;draw()};
   const w=$('#lw');let drag=null,moved=false;
   w.onclick=e=>{const li=e.target.closest('li');if(li&&!moved)pick(+li.dataset.i)};
@@ -611,23 +613,23 @@ const medals={1:['#f2a900','#ffd84a','#7a4a00'],2:['#8fa0ad','#dbe4ea','#3d4a55'
 // Fills the panel for one league, or all time when n is 0, and returns the function that redraws its rows.
 function ranking(n){
   const box=$('#st');
-  const L=n?D.leagues.find(l=>l.n===n):null,rows=L?L.rows:D.overall,lead=rows.filter(r=>r.place===1),last=D.rounds[L?L.rounds.at(-1):D.rounds.length-1];
+  const L=n?D.leagues.find(l=>l.n===n):null,Y=years().find(y=>y.key===n),of=D.rounds.map((r,i)=>i).filter(i=>L?L.rounds.includes(i):!Y||D.rounds[i].n>=Y.from&&(!Y.to||D.rounds[i].n<=Y.to)),rows=(L||Y)?.rows||D.overall,lead=rows.filter(r=>r.place===1),last=D.rounds[of.at(-1)];
   const who=list(lead.map(r=>player(r.p).name)),tie=lead.length>1;
-  const head=L?`${who} ${L.done?(tie?'share':'won'):(tie?'share the lead in':tie?'lead':'leads')} ${L.name}`:tie?`${who} share the all-time lead`:`${who} leads all time`;
-  let sub=`${s1(rows.length,'player')} over ${s1(L?L.rounds.length:D.rounds.length,'round')}, through ${last.name.split(':')[0]} on ${day(last.date)}.`;
+  const head=L?`${who} ${L.done?(tie?'share':'won'):(tie?'share the lead in':tie?'lead':'leads')} ${L.name}`:Y?`${who} ${Y.to?(tie?'share first place in':'finished first in'):(tie?'share the lead in':'leads')} ${Y.label}`:tie?`${who} share the all-time lead`:`${who} leads all time`;
+  let sub=`${s1(rows.length,'player')} over ${s1(of.length,'round')}, through ${last.name.split(':')[0]} on ${day(last.date)}.`;
   if(L&&!tie&&rows[1]&&rows[1].points===lead[0].points){const a=lead[0],b=rows[1];sub+=` ${player(b.p).name} finished level on points, and the tiebreak went to ${player(a.p).name}: `+(a.up!==b.up?`${a.up} upvoters to ${b.up}.`:`${a.down} downvoters to ${b.down}.`)}
-  $('#sttl').textContent=L?L.name:'All Time';const y=$('#stsay');y.textContent=head+'. '+sub;y.style.animation='none';y.offsetWidth;y.style.animation='';
+  $('#sttl').textContent=L?L.name:Y?Y.label:'All Time';const y=$('#stsay');y.textContent=head+'. '+sub;y.style.animation='none';y.offsetWidth;y.style.animation='';
   const cell={};if(L)D.songs.forEach(s=>{if(D.rounds[s.r].league===n)(cell[s.p+'|'+s.r]??=[]).push(s)});
   const total=(r,i)=>cell[r.p+'|'+i]?.reduce((a,s)=>a+s.points,0)??null;
   // Each player's songs against the average song of their rounds (see vsAvg), averaged. It doesn't change anyone's place.
-  const form={};D.songs.forEach(s=>{const v=vsAvg(s);if(v!==null&&(!L||L.rounds.includes(s.r))){const t=form[s.p]??=[0,0];t[0]+=v;t[1]++}});
+  const form={};D.songs.forEach(s=>{const v=vsAvg(s);if(v!==null&&of.includes(s.r)){const t=form[s.p]??=[0,0];t[0]+=v;t[1]++}});
   const versus=r=>form[r.p]?+(form[r.p][0]/form[r.p][1]).toFixed(6):null;
   const cols=[['place','Place',r=>r.place,1],['name','Player',r=>player(r.p).name.toLowerCase(),1],['points','Points',r=>r.points],['versus','Vs. avg',versus,0,null,'How their songs did against the average song in the same round']];
   if(L){L.rounds.forEach(i=>cols.push(['r'+i,D.rounds[i].name.split(':')[0],r=>total(r,i),0,i]));cols.push(['up','Up',r=>r.up,0,0,'Upvoters'],['down','Down',r=>r.down,1,0,'Downvoters'])}
   else cols.push(['avg','Per song',r=>r.points/r.songs],['titles','League wins',r=>r.titles],['wins','Round wins',r=>r.wins],['songs','Songs',r=>r.songs]);
   if(!cols.some(c=>c[0]===sort.k))sort={k:'place',asc:1};
   $('#sbox2').innerHTML=`<p class="lead${L?' lg1':''}"><b>${esc(head)}</b>${esc(sub)}</p><table><thead><tr>${cols.map(c=>`<th scope="col" data-k="${c[0]}" class="${{place:'pl',name:'name',points:'pts'}[c[0]]||''}"${c[5]||c[4]!=null?` title="${esc(c[5]||D.rounds[c[4]].name)}"`:''}><button type="button">${esc(c[1])}</button></th>`).join('')}</tr></thead><tbody id="rows"></tbody></table>
-  <p class="note">${esc(sub)} Vs. avg compares each song with the average song in its round, then averages a player’s songs: 1.00× is exactly average.${!L||L.rounds.some(i=>D.rounds[i].ep===44)?' EP 44, the downvote round, is left out of it.':''} ${L?'Each round column shows points earned that round, with round wins highlighted. A dash means no song was submitted, and * means the player did not vote, so their upvotes did not count. Up and Down count upvoters and downvoters, added up across rounds, and break ties on points.':'All-time ties share a place.'} Arrows show places gained or lost in the latest round of these standings. Negative scores count, and a player who does not vote in a round earns no points for it.</p>`;$('#sbox2').scrollTop=0;
+  <p class="note">${esc(sub)} Vs. avg compares each song with the average song in its round, then averages a player’s songs: 1.00× is exactly average.${of.some(i=>D.rounds[i].ep===44)?' EP 44, the downvote round, is left out of it.':''} ${L?'Each round column shows points earned that round, with round wins highlighted. A dash means no song was submitted, and * means the player did not vote, so their upvotes did not count. Up and Down count upvoters and downvoters, added up across rounds, and break ties on points.':(Y?'Ties share a place, and a league win counts in the year the league ended.':'All-time ties share a place.')} Arrows show places gained or lost in the latest round of these standings. Negative scores count, and a player who does not vote in a round earns no points for it.</p>`;$('#sbox2').scrollTop=0;
   const max=Math.max(1,...rows.map(r=>r.points));
   const draw=()=>{
     const c=cols.find(c=>c[0]===sort.k),f=find.trim().toLowerCase();
@@ -688,7 +690,7 @@ const bird={
 function menu(){
   const N=D.rounds.length,last=D.rounds.at(-1),lead=D.overall.filter(r=>r.place===1),names=a=>list(a.map(p=>player(p).name));
   const won=D.songs.filter(s=>s.r===N-1&&s.place===1);
-  const opts=[['standings','Standings',`Rankings for all time or any of the ${D.leagues.length} leagues.`,`${names(lead.map(r=>r.p))} ${lead.length>1?'share first':'leads'} with ${s1(lead[0].points,'point')}.`],
+  const opts=[['standings','Standings',`Rankings for all time, each year or any of the ${D.leagues.length} leagues.`,`${names(lead.map(r=>r.p))} ${lead.length>1?'share first':'leads'} with ${s1(lead[0].points,'point')}.`],
    ['players','Players',`Results, best songs and every pick for all ${shown().length} players.`,''],
    ['rounds','Rounds','Every prompt, pick and score.',`Latest: ${last.name}, ${won.length>3?`a ${won.length}-way tie for the win`:'won by '+names(won.map(s=>s.p))}.`],
    ['playlists','Playlists','Every playlist to play on Spotify, by round, league or player.','']];
@@ -718,11 +720,12 @@ function route(first){
   // Moving along the wheel keeps the screen and only changes who is shown.
   if(document.body.dataset.v==='player'&&/^#player-/.test(location.hash)){const q=shown().find(r=>'#player-'+player(r.p).id===location.hash);if(q){profile.go(q.p);return}}
   if(document.body.dataset.v==='standings'){const o=location.hash==='#standings'?0:+(location.hash.match(/^#league-(\d+)$/)||[])[1];if(o===0||D.leagues.some(l=>l.n===o)){standings.go(o);return}}
-  const [,k,v]=location.hash.match(/^#(league|player|rounds|round)-(.+)$/)||[0,location.hash.slice(1),''];paint=null;const go=v=>{document.body.dataset.v=v;$('#hero').hidden=true;$('#st').hidden=v!=='standings';$('#pl').hidden=v!=='player';$('#pp').hidden=v!=='playlists';$('#rg').hidden=v!=='round';$('#mm').hidden=v!=='menu'};
+  const [,k,v]=location.hash.match(/^#(league|year|player|rounds|round)-(.+)$/)||[0,location.hash.slice(1),''];paint=null;const go=v=>{document.body.dataset.v=v;$('#hero').hidden=true;$('#st').hidden=v!=='standings';$('#pl').hidden=v!=='player';$('#pp').hidden=v!=='playlists';$('#rg').hidden=v!=='round';$('#mm').hidden=v!=='menu'};
   const p=k==='player'?D.players.findIndex(p=>p.id===v&&shown().some(r=>player(r.p)===p)):-1,r=k==='round'?D.rounds.findIndex(r=>r.n===+v):-1;
   if(k==='players'||p>=0){go('player');if(k==='players')part=0;profile(p>=0?p:firstPlayer())}
   else if(k==='rounds'||r>=0){go('round');const a=v&&D.leagues.find(l=>l.n===+v);if(k==='rounds'&&v==='all')round(D.rounds.length-1,'every');else if(k==='rounds'&&a)round(a.rounds.at(-1),true);else round(r>=0?r:lastRound??D.rounds.length-1)}
   else if(k==='standings'||k==='league'&&D.leagues.some(l=>l.n===+v)){go('standings');standings(+v||0)}
+  else if(k==='year'&&years().some(y=>y.key==='year-'+v)){go('standings');standings('year-'+v)}
   else if(k==='playlists'){go('playlists');playlists()}
   else{go('menu');menu()}
   if(!first){const v=document.body.dataset.v;sfx(v===from?'tick':v==='menu'?'back':'open');scrollTo(0,0);$('#game').scrollTop=0}}
