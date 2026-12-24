@@ -323,10 +323,10 @@ const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>`&#$
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
 const list=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const s1=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`;
-let D,sort={},find='',lastPlayer,lastRound;
+let D,sort={},find='',lastRound;
 const player=i=>D.players[i],pLink=i=>player(i).hidden?esc(player(i).name):`<a href="#player-${esc(player(i).id)}">${esc(player(i).name)}</a>`;
 // Hidden players keep their scores, songs and votes, but have no player page and are left out of lists of players.
-const shown=()=>D.overall.filter(r=>!player(r.p).hidden);
+const shown=()=>D.overall.filter(r=>!player(r.p).hidden),firstPlayer=()=>shown().map(r=>r.p).sort((a,b)=>abc.compare(player(a).name,player(b).name))[0];
 const rLink=i=>`<a href="#round-${D.rounds[i].n}">${esc(D.rounds[i].name)}</a>`;
 const song=s=>`<a href="https://open.spotify.com/track/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">${esc(s.title)}</a>`;
 const shared=(rows,r)=>rows.filter(x=>x.place===r.place).length>1;
@@ -489,7 +489,8 @@ const art=()=>`<svg viewBox="-70 0 740 600" role="img" aria-label="A round red c
 <ellipse id="shade" cx="300" cy="512" rx="150" ry="17" fill="#0b5f78" opacity=".3"/><g id="bird"><g class="sway"><g class="bob"><g transform="translate(600 0) scale(-1 1)"><image href="cardinal-border.webp" x="58.6" y="8.6" width="474.7" height="534.7"/><image href="cardinal.webp" x="78" y="28" width="436" height="496"/></g></g></g></g><g class="notes"></g>${gem(552,452,108,18,'b')}</svg>`;
 // Player figures: the menu's headphone note in each player's own color, with their Spotify playlist picture inside,
 // or the cover of their best song for players without one.
-const pHue=p=>Math.round(p*137.508+178)%360;
+// Hair colours look random but never change: each comes from the player's page id. 36395 was picked so that neighbours on the wheel differ. Colours set by hand go in hues.
+const hues={heliopause:275},pHue=p=>{const id=player(p).id;if(id in hues)return hues[id];let h=36395;for(const c of id)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;h=Math.imul(h,2246822519);h^=h>>>13;return (h>>>0)%360};
 const face=i=>{const n=D.players.filter(p=>p.pic>=0).length,rows=Math.ceil(n/6);return `<i class="pic" style="background:url(sheets/players.jpg) ${i%6*20}% ${rows>1?Math.floor(i/6)/(rows-1)*100:0}%/600% ${rows*100}%"></i>`};
 const figure=(p,big)=>{const h=pHue(p),s=bestOf(p)[0],pic=player(p).pic;return `<span class="fig" style="--a:hsl(${h} 85% 72%);--b:hsl(${h} 72% 46%);--d:hsl(${h} 75% 26%)"><svg viewBox="-14 60 628 490" aria-hidden="true"><use href="#pf"/></svg><span class="orb">${pic>=0?face(pic):s?coverOf(s,'#1fc3c0','#b8fff6'):''}${big&&!(pic>=0)&&s?.cover?coverOf(s,'','',true).replace('class="pic" style="','class="pic" style="position:absolute;inset:0;'):''}</span></span>`};
 const bestOf=p=>D.songs.filter(s=>s.p===p).sort((a,b)=>b.points-a.points);
@@ -528,7 +529,7 @@ function profile(p){
   const show=i=>{part=(i+parts.length)%parts.length;const q=order[cur];box.className=part?'':'open';ro.disconnect();paint=null;btns.forEach((b,j)=>{b.classList.toggle('on',j===part);b.setAttribute('aria-pressed',j===part)});
     $('#pttl').textContent=part?parts[part][0]:'Current Player';const s=$('#sbox');s.innerHTML=parts[part][2](q);s.scrollTop=0;if($('#chart'))chart(D.songs.filter(x=>x.p===q))};
   const pick=k=>{
-    k=(k%n+n)%n;if(k===cur)return;cur=k;const q=order[k],r=D.overall.find(x=>x.p===q),b=bestOf(q)[0];lastPlayer=q;
+    k=(k%n+n)%n;if(k===cur)return;cur=k;const q=order[k],r=D.overall.find(x=>x.p===q),b=bestOf(q)[0];
     // The wheel is a loop, so every player always has neighbors on both sides.
     items.forEach((el,j)=>{let o=((j-k)%n+n)%n;if(o>n/2)o-=n;el.style.setProperty('--o',o);el.style.setProperty('--g',Math.sign(o));el.style.display=Math.abs(o)>7?'none':'';el.classList.toggle('on',!o);el.setAttribute('aria-selected',!o)});
     $('#rl').setAttribute('aria-activedescendant','pc'+k);$('#who').value=q;$('#pname').textContent=player(q).name;
@@ -684,7 +685,7 @@ function route(first){
   if(document.body.dataset.v==='standings'){const o=location.hash==='#standings'?0:+(location.hash.match(/^#league-(\d+)$/)||[])[1];if(o===0||D.leagues.some(l=>l.n===o)){standings.go(o);return}}
   const [,k,v]=location.hash.match(/^#(league|player|rounds|round)-(.+)$/)||[0,location.hash.slice(1),''];paint=null;const go=v=>{document.body.dataset.v=v;$('#hero').hidden=true;$('#st').hidden=v!=='standings';$('#pl').hidden=v!=='player';$('#pp').hidden=v!=='playlists';$('#rg').hidden=v!=='round';$('#mm').hidden=v!=='menu'};
   const p=k==='player'?D.players.findIndex(p=>p.id===v&&shown().some(r=>player(r.p)===p)):-1,r=k==='round'?D.rounds.findIndex(r=>r.n===+v):-1;
-  if(k==='players'||p>=0){go('player');if(k==='players')part=0;profile(p>=0?p:lastPlayer??shown()[0].p)}
+  if(k==='players'||p>=0){go('player');if(k==='players')part=0;profile(p>=0?p:firstPlayer())}
   else if(k==='rounds'||r>=0){go('round');const a=v&&D.leagues.find(l=>l.n===+v);if(k==='rounds'&&v==='all')round(D.rounds.length-1,'every');else if(k==='rounds'&&a)round(a.rounds.at(-1),true);else round(r>=0?r:lastRound??D.rounds.length-1)}
   else if(k==='standings'||k==='league'&&D.leagues.some(l=>l.n===+v)){go('standings');standings(+v||0)}
   else if(k==='playlists'){go('playlists');playlists()}
