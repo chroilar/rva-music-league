@@ -257,6 +257,17 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 #rg .prompt:not(.more) :is(div,p){display:none}#rg .prompt.more{padding-bottom:10px}#rg .prompt div{font-size:14px;max-height:120px}#rg .prompt p{font-size:12px}
 #rg .diff.one{display:none}#rg .tape:has(.one){min-height:0}
 }
+/* Song previews: Spotify's own player, at the foot of the Rounds screen. --dk is the height of the bars under it. */
+#spv{position:absolute;z-index:4;right:max(16px,2.4cqw);bottom:calc(var(--dk,110px) + 12px);width:min(46%,700px);display:flex;gap:8px;align-items:stretch}
+#spv button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border-radius:12px;background:#1c2550;color:#fff;font:800 16px/1.1 Rubik,"M PLUS Rounded 1c",sans-serif;box-shadow:0 0 0 2px #fff,0 4px 0 2px #0005}
+#spv button:hover{background:#2559d9}#spv button:focus-visible{outline:3px solid #ffe93b;outline-offset:3px}
+#spv .on1{margin-left:auto}#spv .box{flex:1;height:80px;border-radius:12px;background:#282828;color:#fff;overflow:hidden;display:grid;place-items:center;font-size:14px;text-align:center}#spv .box iframe{display:block;width:100%;height:80px;border:0}
+#spv .off1{flex:none;flex-direction:column;gap:2px;width:64px;padding:0;font-size:13px}
+#spv:not(.live) :is(.box,.off1),#spv.live .on1{display:none!important}
+#game:has(~#spv:not([hidden])) .info{padding-bottom:72px}#game:has(~#spv.live:not([hidden])) .info{padding-bottom:108px}
+#game:has(~#spv.live:not([hidden])) .cover{width:74%;justify-self:end}
+@media(max-width:1000px){#spv .on1{flex:1}#spv{left:10px;right:10px;width:auto;bottom:calc(var(--dk,110px) + 6px)}#spv button{min-height:40px;font-size:15px}
+#game:has(~#spv:not([hidden])) .info,#game:has(~#spv.live:not([hidden])) .info{padding-bottom:4px}#game:has(~#spv.live:not([hidden])) .cover{width:84px;justify-self:auto}#game:has(~#spv:not([hidden])) .wheel{margin-bottom:52px}#game:has(~#spv.live:not([hidden])) .wheel{margin-bottom:92px}}
 </style></head><body>
 <div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League</div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
@@ -267,7 +278,7 @@ li a{font-weight:700;overflow-wrap:anywhere}td.l a{overflow-wrap:anywhere}.sup l
 <div id="st" hidden></div>
 <div id="pp" hidden></div>
 <div id="hero" class="panel"><h1>Loading RVA Music League</h1></div>
-</div></div></div>
+</div><div id="spv" hidden role="group" aria-label="Song previews"><button type="button" class="on1" id="pvon">♪ Turn on song previews</button><div class="box"><div id="pvbox">Loading Spotify…</div></div><button type="button" class="off1" id="pvoff" aria-label="Turn off song previews"><span aria-hidden="true">✕</span>Off</button></div></div></div>
 <script>{
 const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),num=n=>n.toLocaleString('en-US').replace('-','−');
 const day=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
@@ -317,6 +328,29 @@ let sharp=0,focusBack='',sortBy='points';
 const abc=new Intl.Collator('en',{numeric:true,ignorePunctuation:true}),sorts={points:0,name:(a,b)=>(a.blank||0)-(b.blank||0)||abc.compare(a.title,b.title)||a.r-b.r,round:(a,b)=>a.r-b.r||a.place-b.place};
 // i is a round; all shows every round of its league in one list, best score first,
 // and all==='every' shows every league.
+// Song previews in Spotify's own player. Nothing is asked of Spotify until someone turns them on; then resting on a
+// song for a moment plays it. Claude's page viewer blocks other sites, so the control stays hidden there.
+const preview=(()=>{const el=$('#spv'),can=!/claude/i.test(location.hostname);let on=false,api=null,ctl=null,cur=null,playing='',wait=0,turn=0;
+  // On computers a reused player went silent after its first song, so each song gets a new one. Phones keep the same
+  // player, because they may refuse to start sound in a new one without a tap.
+  const reuse=matchMedia('(pointer:coarse)').matches,uri=()=>'spotify:track:'+cur.id;
+  const stop=()=>{clearTimeout(wait);if(ctl)ctl.pause()};
+  const make=()=>{const mine=++turn,want=uri();playing='';if(ctl){ctl.destroy();ctl=null}
+    const slot=document.createElement('div');$('#spv .box').replaceChildren(slot);
+    api.createController(slot,{uri:want,width:'100%',height:80},c=>{if(mine!==turn){c.destroy();return}ctl=c;
+      c.addListener('playback_started',e=>{playing=e.data.playingURI});
+      c.addListener('ready',()=>{if(on&&!el.hidden&&c===ctl&&playing!==uri())c.play()})})};
+  const start=()=>{if(!on||el.hidden||!api)return;if(reuse&&ctl){playing='';ctl.loadUri(uri());ctl.play()}else make()};
+  const load=()=>{const fail=setTimeout(()=>{if(!api)$('#spv .box').textContent='Spotify\u2019s player did not load. An ad blocker may be stopping it.'},9000);
+    window.onSpotifyIframeApiReady=a=>{clearTimeout(fail);api=a;start()};
+    const t=document.createElement('script');t.src='https://open.spotify.com/embed/iframe-api/v1';t.async=true;document.body.append(t);load.done=true};
+  $('#pvon').onclick=()=>{on=true;el.classList.add('live');if(load.done)start();else load();$('#wheel')?.focus({preventScroll:true})};
+  $('#pvoff').onclick=()=>{on=false;el.classList.remove('live');stop();$('#pvon').focus({preventScroll:true})};
+  const fit=()=>{const d=$('#rg .dock');if(d&&!el.hidden)el.style.setProperty('--dk',d.offsetHeight+'px')};addEventListener('resize',fit);
+  new MutationObserver(()=>{if(document.body.dataset.v!=='round'&&!el.hidden){stop();el.hidden=true}}).observe(document.body,{attributeFilter:['data-v']});
+  const soon=()=>{clearTimeout(wait);if(on)wait=setTimeout(start,600)};
+  return{show(){if(!can)return;const back=el.hidden;el.hidden=false;fit();if(back)soon()},
+    song(s){if(cur&&cur.id===s.id)return;cur=s;if(!el.hidden)soon()}}})();
 function round(i,all,keep){
   const every=all==='every',EV={n:'all',name:'All leagues',rounds:[]},order=[EV,...D.leagues],own=j=>D.leagues.find(l=>l.n===D.rounds[j].league),L=every?EV:own(i),li=order.indexOf(L);if(!every)lastRound=i;
   const at=all?-1:L.rounds.indexOf(i),box=$('#rg');
@@ -353,7 +387,7 @@ function round(i,all,keep){
     if(html){ul.insertAdjacentHTML('beforeend',html);const el=[...ul.children].slice(-fresh.length);fresh.forEach((j,x)=>{rows.set(j,el[x]);if(!far)place(el[x],was)});if(!far)ul.offsetWidth}
     for(const r of rows.values())place(r,k);
     wheel.setAttribute('aria-activedescendant','s'+k);thumb.style.height=100/n+'%';thumb.style.top=`calc(${m/Math.max(1,n-1)} * (100% - max(8px, ${100/n}%)))`;
-    what.innerHTML=`<h2>${esc(s.title)}</h2><p class="art">${esc(s.artists)}</p><p>Picked by ${pLink(s.p)}</p>${all?`<p>${s.place===1?'Won':'Finished '+nth(s.place)+' in'} <a href="#round-${R.n}">${esc(short(s.r))}</a></p>`:''}${s.voted?'':`<p>Did not vote, so ${s1(s.got-s.points,'upvote point')} did not count</p>`}${s.down?`<p>${s1(s.down,'downvoter')}</p>`:''}<p><a id="listen" href="https://open.spotify.com/track/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Listen on Spotify</a></p>`;
+    preview.song(s);what.innerHTML=`<h2>${esc(s.title)}</h2><p class="art">${esc(s.artists)}</p><p>Picked by ${pLink(s.p)}</p>${all?`<p>${s.place===1?'Won':'Finished '+nth(s.place)+' in'} <a href="#round-${R.n}">${esc(short(s.r))}</a></p>`:''}${s.voted?'':`<p>Did not vote, so ${s1(s.got-s.points,'upvote point')} did not count</p>`}${s.down?`<p>${s1(s.down,'downvoter')}</p>`:''}<p><a id="listen" href="https://open.spotify.com/track/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">Listen on Spotify</a></p>`;
     const cv=$('#cover');cv.innerHTML=coverOf(s,...hue(s.r));
     // The small picture shows at once; the large one follows when the scrolling stops.
     clearTimeout(sharp);if(s.cover)sharp=setTimeout(()=>cv.firstElementChild?.insertAdjacentHTML('beforeend',coverOf(s,'','',true)),150);cv.style.animation='none';cv.offsetWidth;cv.style.animation=''};
@@ -380,6 +414,7 @@ function round(i,all,keep){
     else if(k==='Enter'&&(e.target===document.body||e.target===wheel))$('#listen').click()};
   pick(Math.max(0,songs.indexOf(keep)));
   const tabs=box.querySelector('.tabs'),on=$('#lg'+L.n);tabs.scrollLeft=on.offsetLeft-tabs.offsetLeft-tabs.clientWidth/2+on.offsetWidth/2;
+  preview.show();
   if(focusBack){const b=$('#'+focusBack);(b&&!b.disabled?b:wheel).focus({preventScroll:true});focusBack=''}}
 
 const icons={
