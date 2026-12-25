@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Wrapped demo: RVA Music League</title>
+<title>Wrapped demo: Project RVA</title>
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="description" content="View Your Data">
-<meta property="og:type" content="website"><meta property="og:site_name" content="RVA Music League"><meta property="og:title" content="RVA Music League">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Project RVA"><meta property="og:title" content="Project RVA">
 <meta property="og:description" content="View Your Data">
-<meta property="og:url" content="https://chroilar.github.io/rva-music-league/"><meta property="og:image" content="https://chroilar.github.io/rva-music-league/preview.jpg?v=3">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="RVA Music League title screen with a red cardinal and colourful gems"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://chroilar.github.io/rva-music-league/"><meta property="og:image" content="https://chroilar.github.io/rva-music-league/preview.jpg?v=4">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Project RVA title screen with a red cardinal and colourful gems"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <meta name="claude:search" content="Leaderboard for a music league, a game where players submit songs to weekly prompts and vote on them. Opens on a rhythm-game style main menu with white slanted options over bright cyan, glass gems and a pink title bar, leading to a red gallery-style standings screen with a wheel of leagues, an orange playlists screen, a customization-style player screen with a row of headphone figures to flip through, and a song-select screen that scrolls through every round's songs. Also called standings, rankings, scoreboard or stats page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -346,7 +346,7 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 #wr .sum{grid-template-columns:1fr;padding:calc(var(--k)*16) calc(var(--k)*20);width:calc(var(--k)*380)}#wr .sum .fig{width:calc(var(--k)*168)}#wr .sum .who b{font-size:calc(var(--k)*27)}#wr .sum .who span.t{font-size:calc(var(--k)*16)}#wr .sum .who small{font-size:calc(var(--k)*15)}#wr :is(dt,dd){font-size:calc(var(--k)*15.5);padding:calc(var(--k)*5) 0}
 #wr .tape{height:0;border:0}#wr .hint{border-top:5px solid #7b3fe4}#wr .dock{position:relative}#wr .tag{position:absolute;right:0;bottom:0;height:55px;z-index:1;font-size:26px;padding-left:70px;clip-path:polygon(46px 0,100% 0,100% 100%,0 100%)}}
 </style></head><body>
-<div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>RVA Music League<button type="button" id="snd" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.500h3.500L10 3.500v13L5.500 12.500H2z" fill="currentColor"/><path class="w" d="M12.500 7a4 4 0 0 1 0 6M14.800 4.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="x" d="M13 7.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg><span></span></button></div><div class="scr">
+<div class="win"><div class="wbar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2"/><rect x="1.5" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/><rect x="14" y="10" width="4.5" height="7" rx="2" fill="#f04fae"/></svg>Project RVA<button type="button" id="snd" aria-label="Sound effects" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7.500h3.500L10 3.500v13L5.500 12.500H2z" fill="currentColor"/><path class="w" d="M12.500 7a4 4 0 0 1 0 6M14.800 4.500a7.500 7.500 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><path class="x" d="M13 7.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/></svg><span></span></button></div><div class="scr">
 <div id="sky" aria-hidden="true"></div>
 <div id="game">
 <div id="mm" hidden></div>
@@ -355,7 +355,7 @@ a[href="#menu"]>kbd{font-size:0;padding:5px 8px}a[href="#menu"]>kbd::before{cont
 <div id="st" hidden></div>
 <div id="pp" hidden></div>
 <div id="wr" hidden></div>
-<div id="hero" class="panel"><h1>Loading RVA Music League</h1></div>
+<div id="hero" class="panel"><h1>Loading Project RVA</h1></div>
 </div><div id="spv" hidden role="group" aria-label="Song previews"><button type="button" class="on1" id="pvon">♪ Turn on song previews</button><div class="box"><div id="pvbox">Loading Spotify…</div></div><button type="button" class="off1" id="pvoff" aria-label="Turn off song previews"><span aria-hidden="true">✕</span>Off</button></div></div></div>
 <dialog id="gask" aria-label="Whose Wrapped?"></dialog>
 <script>{
@@ -760,7 +760,7 @@ function wrapped(p){
   if(w.twin)cards.push(['#19a806','#0cc3a0','#0d5206',`<p class="kick wo">Your music twin</p><div class="duo twin"><div>${figure(p)}<h2 class="wo">${name}</h2></div><div>${figure(w.twin.p)}<h2 class="wo">${nm(w.twin.p)}</h2></div></div><p class="big wo">Nobody’s votes looked more like yours. You both upvoted ${num(w.twin.n)} of the same songs.</p>`]);
   if(title)cards.push(['#ffb300','#f0592a','#7a3300',`<p class="kick wo" style="color:#fff">This year, you were the</p><svg class="medal" viewBox="-60 -60 120 120" aria-hidden="true"><path d="M0-52 15-17 52-14 24 11 33 48 0 28-33 48-24 11-52-14-15-17z" fill="#ffe95c" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M0-52 15-17 52-14 24 11 33 48 0 28z" fill="#f5b400"/></svg><h2 class="wo">${title[0]}</h2><p class="big wo">${title[1](w.title.n)}</p>`]);
   const rows=[!few&&['Place',`${w.tied?'Tied ':''}${nth(w.place)} of ${W.of}`],w.points>0&&['Points',num(w.points)],['Songs',num(w.songs)],w.wins&&['Round wins',num(w.wins)],['Best song',esc(best.title)],w.fan&&['Biggest fan',nm(w.fan.p)],w.twin&&['Music twin',nm(w.twin.p)]].filter(Boolean);
-  cards.push(['#41198f','#b13fe4','#2a1a4d',`<div class="sum"><div class="who"><small>RVA Music League ${W.year}</small>${figure(p,true)}<b>${name}</b>${title?`<span class="t">${title[0]}</span>`:''}</div><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div><p class="more"><button type="button" id="wagain">Open someone else’s</button></p>`]);
+  cards.push(['#41198f','#b13fe4','#2a1a4d',`<div class="sum"><div class="who"><small>Project RVA ${W.year}</small>${figure(p,true)}<b>${name}</b>${title?`<span class="t">${title[0]}</span>`:''}</div><dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div><p class="more"><button type="button" id="wagain">Open someone else’s</button></p>`]);
   box.innerHTML=`${pfDefs}<svg class="rings" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff">${[210,330,480,660].map((r,k)=>`<circle cx="800" cy="430" r="${r}" stroke-width="${k%2?22:5}" stroke-dasharray="${k%2?'5 28':'150 34 10 34'}"/>`).join('')}</g></svg>
   <div class="prog" aria-hidden="true">${cards.map(()=>'<i></i>').join('')}</div><div class="stage" aria-live="polite"></div>
   <div class="dock"><div class="tape"><h1 class="tag">Wrapped</h1></div><div class="hint"><span class="k">${plKey('ArrowLeft','←','Previous card')}${plKey('ArrowRight','→','Next card')}Card&nbsp;</span><a href="#menu"><kbd>Esc</kbd>Back</a></div></div>`;
